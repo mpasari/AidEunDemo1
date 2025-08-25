@@ -1,0 +1,115 @@
+global:
+  scrape_interval: 15s
+  evaluation_interval: 15s
+
+rule_files:
+  # - "first_rules.yml"
+  # - "second_rules.yml"
+
+scrape_configs:
+  # Prometheus itself
+  - job_name: 'prometheus'
+    static_configs:
+      - targets: ['localhost:9090']
+
+  # AssistantDemo Services
+  - job_name: 'assistantdemo-gateway'
+    static_configs:
+      - targets: ['localhost:5000']
+    metrics_path: '/metrics'
+    scrape_interval: 10s
+
+  - job_name: 'assistantdemo-auth'
+    static_configs:
+      - targets: ['localhost:5001']
+    metrics_path: '/metrics'
+    scrape_interval: 10s
+
+  - job_name: 'assistantdemo-tenants'
+    static_configs:
+      - targets: ['localhost:5002']
+    metrics_path: '/metrics'
+    scrape_interval: 10s
+
+  - job_name: 'assistantdemo-tools'
+    static_configs:
+      - targets: ['localhost:5003']
+    metrics_path: '/metrics'
+    scrape_interval: 10s
+
+  - job_name: 'assistantdemo-ai'
+    static_configs:
+      - targets: ['localhost:5004']
+    metrics_path: '/metrics'
+    scrape_interval: 10s
+
+  - job_name: 'assistantdemo-workflow'
+    static_configs:
+      - targets: ['localhost:5005']
+    metrics_path: '/metrics'
+    scrape_interval: 10s
+
+  - job_name: 'assistantdemo-knowledge'
+    static_configs:
+      - targets: ['localhost:5006']
+    metrics_path: '/metrics'
+    scrape_interval: 10s
+
+  - job_name: 'assistantdemo-caching'
+    static_configs:
+      - targets: ['localhost:5007']
+    metrics_path: '/metrics'
+    scrape_interval: 10s
+
+  - job_name: 'assistantdemo-prompts'
+    static_configs:
+      - targets: ['localhost:5008']
+    metrics_path: '/metrics'
+    scrape_interval: 10s
+
+  - job_name: 'assistantdemo-conversations'
+    static_configs:
+      - targets: ['localhost:5009']
+    metrics_path: '/metrics'
+    scrape_interval: 10s
+
+  - job_name: 'assistantdemo-playground'
+    static_configs:
+      - targets: ['localhost:5010']
+    metrics_path: '/metrics'
+    scrape_interval: 10s
+
+  - job_name: 'assistantdemo-analytics'
+    static_configs:
+      - targets: ['localhost:5011']
+    metrics_path: '/metrics'
+    scrape_interval: 10s
+
+  # Infrastructure Services
+  - job_name: 'redis'
+    static_configs:
+      - targets: ['localhost:6379']
+    scrape_interval: 30s
+
+  - job_name: 'sqlserver'
+    static_configs:
+      - targets: ['localhost:1433']
+    scrape_interval: 30s
+
+  - job_name: 'qdrant'
+    static_configs:
+      - targets: ['localhost:6333']
+    metrics_path: '/metrics'
+    scrape_interval: 30s
+
+  - job_name: 'elasticsearch'
+    static_configs:
+      - targets: ['localhost:9200']
+    metrics_path: '/_prometheus/metrics'
+    scrape_interval: 30s
+
+  - job_name: 'rabbitmq'
+    static_configs:
+      - targets: ['localhost:15672']
+    metrics_path: '/metrics'
+    scrape_interval: 30s

@@ -1,0 +1,17 @@
+C:\Projects\AssistantDemo1\src\AssistantDemo.AI\bin\Debug\net9.0\AssistantDemo.AI.deps.json
+C:\Projects\AssistantDemo1\src\AssistantDemo.AI\bin\Debug\net9.0\AssistantDemo.AI.dll
+C:\Projects\AssistantDemo1\src\AssistantDemo.AI\bin\Debug\net9.0\AssistantDemo.AI.pdb
+C:\Projects\AssistantDemo1\src\AssistantDemo.AI\bin\Debug\net9.0\AssistantDemo.Application.dll
+C:\Projects\AssistantDemo1\src\AssistantDemo.AI\bin\Debug\net9.0\AssistantDemo.Core.dll
+C:\Projects\AssistantDemo1\src\AssistantDemo.AI\bin\Debug\net9.0\AssistantDemo.Core.pdb
+C:\Projects\AssistantDemo1\src\AssistantDemo.AI\bin\Debug\net9.0\AssistantDemo.Application.pdb
+C:\Projects\AssistantDemo1\src\AssistantDemo.AI\obj\Debug\net9.0\AssistantDemo.AI.csproj.AssemblyReference.cache
+C:\Projects\AssistantDemo1\src\AssistantDemo.AI\obj\Debug\net9.0\AssistantDemo.AI.GeneratedMSBuildEditorConfig.editorconfig
+C:\Projects\AssistantDemo1\src\AssistantDemo.AI\obj\Debug\net9.0\AssistantDemo.AI.AssemblyInfoInputs.cache
+C:\Projects\AssistantDemo1\src\AssistantDemo.AI\obj\Debug\net9.0\AssistantDemo.AI.AssemblyInfo.cs
+C:\Projects\AssistantDemo1\src\AssistantDemo.AI\obj\Debug\net9.0\AssistantDemo.AI.csproj.CoreCompileInputs.cache
+C:\Projects\AssistantDemo1\src\AssistantDemo.AI\obj\Debug\net9.0\Assistan.1E9FDFB6.Up2Date
+C:\Projects\AssistantDemo1\src\AssistantDemo.AI\obj\Debug\net9.0\AssistantDemo.AI.dll
+C:\Projects\AssistantDemo1\src\AssistantDemo.AI\obj\Debug\net9.0\refint\AssistantDemo.AI.dll
+C:\Projects\AssistantDemo1\src\AssistantDemo.AI\obj\Debug\net9.0\AssistantDemo.AI.pdb
+C:\Projects\AssistantDemo1\src\AssistantDemo.AI\obj\Debug\net9.0\ref\AssistantDemo.AI.dll

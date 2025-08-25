@@ -1,0 +1,17 @@
+C:\Projects\AssistantDemo1\src\AssistantDemo.Conversations\bin\Debug\net9.0\AssistantDemo.Conversations.deps.json
+C:\Projects\AssistantDemo1\src\AssistantDemo.Conversations\bin\Debug\net9.0\AssistantDemo.Conversations.dll
+C:\Projects\AssistantDemo1\src\AssistantDemo.Conversations\bin\Debug\net9.0\AssistantDemo.Conversations.pdb
+C:\Projects\AssistantDemo1\src\AssistantDemo.Conversations\bin\Debug\net9.0\AssistantDemo.Application.dll
+C:\Projects\AssistantDemo1\src\AssistantDemo.Conversations\bin\Debug\net9.0\AssistantDemo.Core.dll
+C:\Projects\AssistantDemo1\src\AssistantDemo.Conversations\bin\Debug\net9.0\AssistantDemo.Core.pdb
+C:\Projects\AssistantDemo1\src\AssistantDemo.Conversations\bin\Debug\net9.0\AssistantDemo.Application.pdb
+C:\Projects\AssistantDemo1\src\AssistantDemo.Conversations\obj\Debug\net9.0\AssistantDemo.Conversations.csproj.AssemblyReference.cache
+C:\Projects\AssistantDemo1\src\AssistantDemo.Conversations\obj\Debug\net9.0\AssistantDemo.Conversations.GeneratedMSBuildEditorConfig.editorconfig
+C:\Projects\AssistantDemo1\src\AssistantDemo.Conversations\obj\Debug\net9.0\AssistantDemo.Conversations.AssemblyInfoInputs.cache
+C:\Projects\AssistantDemo1\src\AssistantDemo.Conversations\obj\Debug\net9.0\AssistantDemo.Conversations.AssemblyInfo.cs
+C:\Projects\AssistantDemo1\src\AssistantDemo.Conversations\obj\Debug\net9.0\AssistantDemo.Conversations.csproj.CoreCompileInputs.cache
+C:\Projects\AssistantDemo1\src\AssistantDemo.Conversations\obj\Debug\net9.0\Assistan.4E93A274.Up2Date
+C:\Projects\AssistantDemo1\src\AssistantDemo.Conversations\obj\Debug\net9.0\AssistantDemo.Conversations.dll
+C:\Projects\AssistantDemo1\src\AssistantDemo.Conversations\obj\Debug\net9.0\refint\AssistantDemo.Conversations.dll
+C:\Projects\AssistantDemo1\src\AssistantDemo.Conversations\obj\Debug\net9.0\AssistantDemo.Conversations.pdb
+C:\Projects\AssistantDemo1\src\AssistantDemo.Conversations\obj\Debug\net9.0\ref\AssistantDemo.Conversations.dll

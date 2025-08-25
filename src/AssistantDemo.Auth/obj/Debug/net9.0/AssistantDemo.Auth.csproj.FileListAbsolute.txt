@@ -1,0 +1,17 @@
+C:\Projects\AssistantDemo1\src\AssistantDemo.Auth\bin\Debug\net9.0\AssistantDemo.Auth.deps.json
+C:\Projects\AssistantDemo1\src\AssistantDemo.Auth\bin\Debug\net9.0\AssistantDemo.Auth.dll
+C:\Projects\AssistantDemo1\src\AssistantDemo.Auth\bin\Debug\net9.0\AssistantDemo.Auth.pdb
+C:\Projects\AssistantDemo1\src\AssistantDemo.Auth\bin\Debug\net9.0\AssistantDemo.Application.dll
+C:\Projects\AssistantDemo1\src\AssistantDemo.Auth\bin\Debug\net9.0\AssistantDemo.Core.dll
+C:\Projects\AssistantDemo1\src\AssistantDemo.Auth\bin\Debug\net9.0\AssistantDemo.Core.pdb
+C:\Projects\AssistantDemo1\src\AssistantDemo.Auth\bin\Debug\net9.0\AssistantDemo.Application.pdb
+C:\Projects\AssistantDemo1\src\AssistantDemo.Auth\obj\Debug\net9.0\AssistantDemo.Auth.csproj.AssemblyReference.cache
+C:\Projects\AssistantDemo1\src\AssistantDemo.Auth\obj\Debug\net9.0\AssistantDemo.Auth.GeneratedMSBuildEditorConfig.editorconfig
+C:\Projects\AssistantDemo1\src\AssistantDemo.Auth\obj\Debug\net9.0\AssistantDemo.Auth.AssemblyInfoInputs.cache
+C:\Projects\AssistantDemo1\src\AssistantDemo.Auth\obj\Debug\net9.0\AssistantDemo.Auth.AssemblyInfo.cs
+C:\Projects\AssistantDemo1\src\AssistantDemo.Auth\obj\Debug\net9.0\AssistantDemo.Auth.csproj.CoreCompileInputs.cache
+C:\Projects\AssistantDemo1\src\AssistantDemo.Auth\obj\Debug\net9.0\Assistan.9C82F72B.Up2Date
+C:\Projects\AssistantDemo1\src\AssistantDemo.Auth\obj\Debug\net9.0\AssistantDemo.Auth.dll
+C:\Projects\AssistantDemo1\src\AssistantDemo.Auth\obj\Debug\net9.0\refint\AssistantDemo.Auth.dll
+C:\Projects\AssistantDemo1\src\AssistantDemo.Auth\obj\Debug\net9.0\AssistantDemo.Auth.pdb
+C:\Projects\AssistantDemo1\src\AssistantDemo.Auth\obj\Debug\net9.0\ref\AssistantDemo.Auth.dll

@@ -1,0 +1,17 @@
+C:\Projects\AssistantDemo1\src\AssistantDemo.Knowledge\bin\Debug\net9.0\AssistantDemo.Knowledge.deps.json
+C:\Projects\AssistantDemo1\src\AssistantDemo.Knowledge\bin\Debug\net9.0\AssistantDemo.Knowledge.dll
+C:\Projects\AssistantDemo1\src\AssistantDemo.Knowledge\bin\Debug\net9.0\AssistantDemo.Knowledge.pdb
+C:\Projects\AssistantDemo1\src\AssistantDemo.Knowledge\bin\Debug\net9.0\AssistantDemo.Application.dll
+C:\Projects\AssistantDemo1\src\AssistantDemo.Knowledge\bin\Debug\net9.0\AssistantDemo.Core.dll
+C:\Projects\AssistantDemo1\src\AssistantDemo.Knowledge\bin\Debug\net9.0\AssistantDemo.Core.pdb
+C:\Projects\AssistantDemo1\src\AssistantDemo.Knowledge\bin\Debug\net9.0\AssistantDemo.Application.pdb
+C:\Projects\AssistantDemo1\src\AssistantDemo.Knowledge\obj\Debug\net9.0\AssistantDemo.Knowledge.csproj.AssemblyReference.cache
+C:\Projects\AssistantDemo1\src\AssistantDemo.Knowledge\obj\Debug\net9.0\AssistantDemo.Knowledge.GeneratedMSBuildEditorConfig.editorconfig
+C:\Projects\AssistantDemo1\src\AssistantDemo.Knowledge\obj\Debug\net9.0\AssistantDemo.Knowledge.AssemblyInfoInputs.cache
+C:\Projects\AssistantDemo1\src\AssistantDemo.Knowledge\obj\Debug\net9.0\AssistantDemo.Knowledge.AssemblyInfo.cs
+C:\Projects\AssistantDemo1\src\AssistantDemo.Knowledge\obj\Debug\net9.0\AssistantDemo.Knowledge.csproj.CoreCompileInputs.cache
+C:\Projects\AssistantDemo1\src\AssistantDemo.Knowledge\obj\Debug\net9.0\Assistan.19D312A3.Up2Date
+C:\Projects\AssistantDemo1\src\AssistantDemo.Knowledge\obj\Debug\net9.0\AssistantDemo.Knowledge.dll
+C:\Projects\AssistantDemo1\src\AssistantDemo.Knowledge\obj\Debug\net9.0\refint\AssistantDemo.Knowledge.dll
+C:\Projects\AssistantDemo1\src\AssistantDemo.Knowledge\obj\Debug\net9.0\AssistantDemo.Knowledge.pdb
+C:\Projects\AssistantDemo1\src\AssistantDemo.Knowledge\obj\Debug\net9.0\ref\AssistantDemo.Knowledge.dll

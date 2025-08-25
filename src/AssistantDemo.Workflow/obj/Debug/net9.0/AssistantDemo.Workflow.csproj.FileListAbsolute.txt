@@ -1,0 +1,17 @@
+C:\Projects\AssistantDemo1\src\AssistantDemo.Workflow\bin\Debug\net9.0\AssistantDemo.Workflow.deps.json
+C:\Projects\AssistantDemo1\src\AssistantDemo.Workflow\bin\Debug\net9.0\AssistantDemo.Workflow.dll
+C:\Projects\AssistantDemo1\src\AssistantDemo.Workflow\bin\Debug\net9.0\AssistantDemo.Workflow.pdb
+C:\Projects\AssistantDemo1\src\AssistantDemo.Workflow\bin\Debug\net9.0\AssistantDemo.Application.dll
+C:\Projects\AssistantDemo1\src\AssistantDemo.Workflow\bin\Debug\net9.0\AssistantDemo.Core.dll
+C:\Projects\AssistantDemo1\src\AssistantDemo.Workflow\bin\Debug\net9.0\AssistantDemo.Core.pdb
+C:\Projects\AssistantDemo1\src\AssistantDemo.Workflow\bin\Debug\net9.0\AssistantDemo.Application.pdb
+C:\Projects\AssistantDemo1\src\AssistantDemo.Workflow\obj\Debug\net9.0\AssistantDemo.Workflow.csproj.AssemblyReference.cache
+C:\Projects\AssistantDemo1\src\AssistantDemo.Workflow\obj\Debug\net9.0\AssistantDemo.Workflow.GeneratedMSBuildEditorConfig.editorconfig
+C:\Projects\AssistantDemo1\src\AssistantDemo.Workflow\obj\Debug\net9.0\AssistantDemo.Workflow.AssemblyInfoInputs.cache
+C:\Projects\AssistantDemo1\src\AssistantDemo.Workflow\obj\Debug\net9.0\AssistantDemo.Workflow.AssemblyInfo.cs
+C:\Projects\AssistantDemo1\src\AssistantDemo.Workflow\obj\Debug\net9.0\AssistantDemo.Workflow.csproj.CoreCompileInputs.cache
+C:\Projects\AssistantDemo1\src\AssistantDemo.Workflow\obj\Debug\net9.0\Assistan.33324489.Up2Date
+C:\Projects\AssistantDemo1\src\AssistantDemo.Workflow\obj\Debug\net9.0\AssistantDemo.Workflow.dll
+C:\Projects\AssistantDemo1\src\AssistantDemo.Workflow\obj\Debug\net9.0\refint\AssistantDemo.Workflow.dll
+C:\Projects\AssistantDemo1\src\AssistantDemo.Workflow\obj\Debug\net9.0\AssistantDemo.Workflow.pdb
+C:\Projects\AssistantDemo1\src\AssistantDemo.Workflow\obj\Debug\net9.0\ref\AssistantDemo.Workflow.dll

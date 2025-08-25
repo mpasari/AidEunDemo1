@@ -1,0 +1,33 @@
+{
+  "version": 2,
+  "dgSpecHash": "LIzMsY1cZ7c=",
+  "success": true,
+  "projectFilePath": "C:\\Projects\\AssistantDemo1\\src\\AssistantDemo.AI\\AssistantDemo.AI.csproj",
+  "expectedPackageFiles": [
+    "C:\\Users\\tmq0697\\.nuget\\packages\\automapper\\12.0.1\\automapper.12.0.1.nupkg.sha512",
+    "C:\\Users\\tmq0697\\.nuget\\packages\\azure.ai.openai\\2.0.0-beta.5\\azure.ai.openai.2.0.0-beta.5.nupkg.sha512",
+    "C:\\Users\\tmq0697\\.nuget\\packages\\azure.core\\1.42.0\\azure.core.1.42.0.nupkg.sha512",
+    "C:\\Users\\tmq0697\\.nuget\\packages\\fluentvalidation\\11.8.1\\fluentvalidation.11.8.1.nupkg.sha512",
+    "C:\\Users\\tmq0697\\.nuget\\packages\\microsoft.bcl.asyncinterfaces\\8.0.0\\microsoft.bcl.asyncinterfaces.8.0.0.nupkg.sha512",
+    "C:\\Users\\tmq0697\\.nuget\\packages\\microsoft.bcl.hashcode\\1.1.1\\microsoft.bcl.hashcode.1.1.1.nupkg.sha512",
+    "C:\\Users\\tmq0697\\.nuget\\packages\\microsoft.csharp\\4.7.0\\microsoft.csharp.4.7.0.nupkg.sha512",
+    "C:\\Users\\tmq0697\\.nuget\\packages\\microsoft.extensions.dependencyinjection\\8.0.0\\microsoft.extensions.dependencyinjection.8.0.0.nupkg.sha512",
+    "C:\\Users\\tmq0697\\.nuget\\packages\\microsoft.extensions.dependencyinjection.abstractions\\9.0.0\\microsoft.extensions.dependencyinjection.abstractions.9.0.0.nupkg.sha512",
+    "C:\\Users\\tmq0697\\.nuget\\packages\\microsoft.extensions.logging.abstractions\\9.0.0\\microsoft.extensions.logging.abstractions.9.0.0.nupkg.sha512",
+    "C:\\Users\\tmq0697\\.nuget\\packages\\microsoft.semantickernel\\1.20.0\\microsoft.semantickernel.1.20.0.nupkg.sha512",
+    "C:\\Users\\tmq0697\\.nuget\\packages\\microsoft.semantickernel.abstractions\\1.20.0\\microsoft.semantickernel.abstractions.1.20.0.nupkg.sha512",
+    "C:\\Users\\tmq0697\\.nuget\\packages\\microsoft.semantickernel.connectors.azureopenai\\1.20.0\\microsoft.semantickernel.connectors.azureopenai.1.20.0.nupkg.sha512",
+    "C:\\Users\\tmq0697\\.nuget\\packages\\microsoft.semantickernel.connectors.openai\\1.20.0\\microsoft.semantickernel.connectors.openai.1.20.0.nupkg.sha512",
+    "C:\\Users\\tmq0697\\.nuget\\packages\\microsoft.semantickernel.core\\1.20.0\\microsoft.semantickernel.core.1.20.0.nupkg.sha512",
+    "C:\\Users\\tmq0697\\.nuget\\packages\\openai\\2.0.0-beta.11\\openai.2.0.0-beta.11.nupkg.sha512",
+    "C:\\Users\\tmq0697\\.nuget\\packages\\system.clientmodel\\1.1.0-beta.7\\system.clientmodel.1.1.0-beta.7.nupkg.sha512",
+    "C:\\Users\\tmq0697\\.nuget\\packages\\system.componentmodel.annotations\\5.0.0\\system.componentmodel.annotations.5.0.0.nupkg.sha512",
+    "C:\\Users\\tmq0697\\.nuget\\packages\\system.diagnostics.diagnosticsource\\8.0.1\\system.diagnostics.diagnosticsource.8.0.1.nupkg.sha512",
+    "C:\\Users\\tmq0697\\.nuget\\packages\\system.memory.data\\1.0.2\\system.memory.data.1.0.2.nupkg.sha512",
+    "C:\\Users\\tmq0697\\.nuget\\packages\\system.numerics.vectors\\4.5.0\\system.numerics.vectors.4.5.0.nupkg.sha512",
+    "C:\\Users\\tmq0697\\.nuget\\packages\\system.text.encodings.web\\8.0.0\\system.text.encodings.web.8.0.0.nupkg.sha512",
+    "C:\\Users\\tmq0697\\.nuget\\packages\\system.text.json\\8.0.4\\system.text.json.8.0.4.nupkg.sha512",
+    "C:\\Users\\tmq0697\\.nuget\\packages\\system.threading.tasks.extensions\\4.5.4\\system.threading.tasks.extensions.4.5.4.nupkg.sha512"
+  ],
+  "logs": []
+}

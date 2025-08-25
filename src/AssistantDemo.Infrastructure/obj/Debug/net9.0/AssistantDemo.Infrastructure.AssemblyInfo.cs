@@ -13,7 +13,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("AssistantDemo.Infrastructure")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+467aeed448beaeb630efc4dee8147c9726780a8e")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+bfaeeca8b9544dffaaec2ba1dcb57ddccd93144f")]
 [assembly: System.Reflection.AssemblyProductAttribute("AssistantDemo.Infrastructure")]
 [assembly: System.Reflection.AssemblyTitleAttribute("AssistantDemo.Infrastructure")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]

@@ -119,11 +119,15 @@ The `docker-compose.yml` file provides the following services:
 - [x] Comprehensive unit tests
 - [x] Mock user data for testing
 
-### Milestone 3: Core Services
-- [ ] Intent classification
-- [ ] Plan generation
-- [ ] Execution engine
-- [ ] Tool management
+### Milestone 3: Core Services ✅
+- [x] Intent classification service
+- [x] Plan generation and optimization
+- [x] Execution engine (mock implementation)
+- [x] AI router for LLM selection
+- [x] AI orchestrator service
+- [x] RESTful API endpoints
+- [x] Comprehensive unit tests
+- [x] Mock execution service
 
 ### Milestone 4: Advanced Features
 - [ ] Visual workflow editor

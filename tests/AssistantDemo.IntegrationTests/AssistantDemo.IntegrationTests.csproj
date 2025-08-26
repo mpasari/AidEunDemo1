@@ -11,15 +11,27 @@
     <PackageReference Include="Microsoft.NET.Test.Sdk" Version="17.8.0" />
     <PackageReference Include="xunit" Version="2.6.6" />
     <PackageReference Include="xunit.runner.visualstudio" Version="2.5.6" />
+    <PackageReference Include="Moq" Version="4.20.70" />
+    <PackageReference Include="FluentAssertions" Version="6.12.0" />
     <PackageReference Include="Microsoft.AspNetCore.Mvc.Testing" Version="9.0.0" />
     <PackageReference Include="Microsoft.EntityFrameworkCore.InMemory" Version="9.0.0" />
-    <PackageReference Include="FluentAssertions" Version="6.12.0" />
+    <PackageReference Include="Microsoft.Extensions.Configuration" Version="9.0.0" />
+    <PackageReference Include="Microsoft.Extensions.DependencyInjection" Version="9.0.0" />
+    <PackageReference Include="Microsoft.Extensions.Logging" Version="9.0.0" />
+    <PackageReference Include="Testcontainers" Version="3.6.0" />
+    <PackageReference Include="Testcontainers.SqlServer" Version="3.6.0" />
+    <PackageReference Include="Testcontainers.Redis" Version="3.6.0" />
   </ItemGroup>
 
   <ItemGroup>
-    <ProjectReference Include="..\..\src\AssistantDemo.Core\AssistantDemo.Core.csproj" />
-    <ProjectReference Include="..\..\src\AssistantDemo.Application\AssistantDemo.Application.csproj" />
-    <ProjectReference Include="..\..\src\AssistantDemo.Infrastructure\AssistantDemo.Infrastructure.csproj" />
+    <ProjectReference Include="../../src/AssistantDemo.Core/AssistantDemo.Core.csproj" />
+    <ProjectReference Include="../../src/AssistantDemo.Application/AssistantDemo.Application.csproj" />
+    <ProjectReference Include="../../src/AssistantDemo.Auth/AssistantDemo.Auth.csproj" />
+    <ProjectReference Include="../../src/AssistantDemo.AI/AssistantDemo.AI.csproj" />
+    <ProjectReference Include="../../src/AssistantDemo.Workflow/AssistantDemo.Workflow.csproj" />
+    <ProjectReference Include="../../src/AssistantDemo.Prompts/AssistantDemo.Prompts.csproj" />
+    <ProjectReference Include="../../src/AssistantDemo.Knowledge/AssistantDemo.Knowledge.csproj" />
+    <ProjectReference Include="../../src/AssistantDemo.Tools/AssistantDemo.Tools.csproj" />
   </ItemGroup>
 
 </Project>

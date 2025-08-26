@@ -1,4 +1,5 @@
 using Microsoft.AspNetCore.Diagnostics.HealthChecks;
+using Microsoft.AspNetCore.SpaServices.ReactDevelopmentServer;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -21,6 +22,8 @@ if (app.Environment.IsDevelopment())
 }
 
 app.UseHttpsRedirection();
+app.UseStaticFiles();
+app.UseRouting();
 app.UseAuthorization();
 
 // Map health checks
@@ -35,5 +38,17 @@ app.MapHealthChecks("/health/live", new HealthCheckOptions
 });
 
 app.MapControllers();
+
+// SPA configuration
+app.MapFallbackToFile("index.html");
+
+if (app.Environment.IsDevelopment())
+{
+    app.UseSpa(spa =>
+    {
+        spa.Options.SourcePath = "ClientApp";
+        spa.UseReactDevelopmentServer(npmScript: "dev");
+    });
+}
 
 app.Run();

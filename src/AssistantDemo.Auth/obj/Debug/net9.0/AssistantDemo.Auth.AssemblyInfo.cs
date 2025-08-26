@@ -13,7 +13,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("AssistantDemo.Auth")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+e7639d42df3e63e8cec4247624cca170e1a36cda")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+88fda1010edb184f826ef280adf53517d5c07b23")]
 [assembly: System.Reflection.AssemblyProductAttribute("AssistantDemo.Auth")]
 [assembly: System.Reflection.AssemblyTitleAttribute("AssistantDemo.Auth")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]

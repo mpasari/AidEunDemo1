@@ -10,3 +10,5 @@ C:\Projects\AssistantDemo1\src\AssistantDemo.Core\obj\Debug\net9.0\AssistantDemo
 C:\Projects\AssistantDemo1\src\AssistantDemo.Core\obj\Debug\net9.0\refint\AssistantDemo.Core.dll
 C:\Projects\AssistantDemo1\src\AssistantDemo.Core\obj\Debug\net9.0\AssistantDemo.Core.pdb
 C:\Projects\AssistantDemo1\src\AssistantDemo.Core\obj\Debug\net9.0\ref\AssistantDemo.Core.dll
+C:\Projects\AssistantDemo1\src\AssistantDemo.Core\bin\Debug\net9.0\AssistantDemo.Core.runtimeconfig.json
+C:\Projects\AssistantDemo1\src\AssistantDemo.Core\obj\Debug\net9.0\AssistantDemo.Core.genruntimeconfig.cache

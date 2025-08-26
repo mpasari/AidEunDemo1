@@ -4,6 +4,8 @@ using AssistantDemo.AI.Models;
 using Microsoft.AspNetCore.Authentication.JwtBearer;
 using Microsoft.IdentityModel.Tokens;
 using System.Text;
+using AssistantDemo.Core.Interfaces;
+using AssistantDemo.Infrastructure.Data.Repositories;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -72,6 +74,9 @@ builder.Services.AddScoped<IAIOrchestratorService, AIOrchestratorService>();
 
 // Register the new Semantic Kernel orchestration service
 builder.Services.AddScoped<ISemanticKernelOrchestrator, SemanticKernelOrchestratorService>();
+
+// Register analytics repository
+builder.Services.AddScoped<IExecutionAnalyticsRepository, ExecutionAnalyticsRepository>();
 
 // Add health checks
 builder.Services.AddHealthChecks()

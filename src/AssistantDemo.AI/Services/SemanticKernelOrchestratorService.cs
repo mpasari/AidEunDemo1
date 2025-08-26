@@ -9,7 +9,7 @@ using AssistantDemo.AI.Models;
 using AssistantDemo.Core.Entities;
 using AssistantDemo.AI.Tools;
 using Newtonsoft.Json;
-using Microsoft.Extensions.Caching.Memory;
+using AssistantDemo.Core.Interfaces;
 
 namespace AssistantDemo.AI.Services;
 
@@ -23,6 +23,7 @@ public class SemanticKernelOrchestratorService : ISemanticKernelOrchestrator
     private readonly IOptions<CachingOptions> _cachingOptions;
     private readonly IOptions<OrchestrationOptions> _orchestrationOptions;
     private readonly IMemoryCache _memoryCache;
+    private readonly IExecutionAnalyticsRepository _analyticsRepository;
     private readonly Dictionary<string, Kernel> _kernels;
     private readonly Dictionary<string, Dictionary<string, object>> _registeredTools;
     private readonly Dictionary<Guid, ExecutionContext> _activeExecutions;
@@ -33,13 +34,15 @@ public class SemanticKernelOrchestratorService : ISemanticKernelOrchestrator
         IOptions<SemanticKernelOptions> semanticKernelOptions,
         IOptions<CachingOptions> cachingOptions,
         IOptions<OrchestrationOptions> orchestrationOptions,
-        IMemoryCache memoryCache)
+        IMemoryCache memoryCache,
+        IExecutionAnalyticsRepository analyticsRepository)
     {
         _logger = logger;
         _semanticKernelOptions = semanticKernelOptions;
         _cachingOptions = cachingOptions;
         _orchestrationOptions = orchestrationOptions;
         _memoryCache = memoryCache;
+        _analyticsRepository = analyticsRepository;
         _kernels = new Dictionary<string, Kernel>();
         _registeredTools = new Dictionary<string, Dictionary<string, object>>();
         _activeExecutions = new Dictionary<Guid, ExecutionContext>();
@@ -449,6 +452,24 @@ public class SemanticKernelOrchestratorService : ISemanticKernelOrchestrator
         {
             _logger.LogInformation("Starting plan execution: {PlanId} with {StepCount} steps", plan.Id, plan.Steps.Count);
             
+            // Persist execution plan for analytics
+            var executionPlanEntity = new ExecutionPlanEntity
+            {
+                Name = plan.Name,
+                Description = plan.Description,
+                PlanDefinition = plan.PlanDefinition,
+                ConversationId = plan.ConversationId,
+                IntentType = "execution", // This would come from the intent classification
+                IntentConfidence = 1.0,
+                Status = "Running",
+                StartedAt = startTime,
+                TotalSteps = plan.Steps.Count,
+                Tenant = tenantCode,
+                CreatedByUser = new User { Id = userId }
+            };
+            
+            var persistedPlan = await _analyticsRepository.CreateExecutionPlanAsync(executionPlanEntity);
+            
             // Execute steps based on their type and dependencies
             foreach (var step in plan.Steps.OrderBy(s => s.Order))
             {
@@ -472,6 +493,10 @@ public class SemanticKernelOrchestratorService : ISemanticKernelOrchestrator
                     var humanInputResult = await HandleHumanInputAsync(executionId, step.HumanInputPrompt, step.Timeout);
                     if (humanInputResult.Status == ExecutionStatus.WaitingForHumanInput)
                     {
+                        // Update plan status to waiting for human input
+                        persistedPlan.Status = "WaitingForHumanInput";
+                        await _analyticsRepository.UpdateExecutionPlanAsync(persistedPlan);
+                        
                         return new ExecutionResult
                         {
                             ExecutionId = executionId,
@@ -503,6 +528,19 @@ public class SemanticKernelOrchestratorService : ISemanticKernelOrchestrator
             
             var totalExecutionTime = DateTime.UtcNow - startTime;
             var totalCost = stepResults.Sum(s => s.Cost);
+            var totalTokens = stepResults.Sum(s => s.TokensConsumed);
+            
+            // Update plan with completion data
+            persistedPlan.Status = "Completed";
+            persistedPlan.CompletedAt = DateTime.UtcNow;
+            persistedPlan.TotalExecutionTime = totalExecutionTime;
+            persistedPlan.TotalCost = totalCost;
+            persistedPlan.TotalTokens = totalTokens;
+            persistedPlan.CompletedSteps = stepResults.Count(s => s.Status == ExecutionStatus.Completed);
+            persistedPlan.FailedSteps = stepResults.Count(s => s.Status == ExecutionStatus.Failed);
+            persistedPlan.SuccessRate = stepResults.Count > 0 ? (double)persistedPlan.CompletedSteps / stepResults.Count : 0.0;
+            
+            await _analyticsRepository.UpdateExecutionPlanAsync(persistedPlan);
             
             // Mark plan as successful for reuse
             await MarkPlanAsSuccessfulAsync(plan.Id, tenantCode, userId, totalExecutionTime, totalCost);
@@ -526,6 +564,19 @@ public class SemanticKernelOrchestratorService : ISemanticKernelOrchestrator
         {
             _logger.LogError(ex, "Error executing plan: {PlanId}", plan.Id);
             errors.Add($"Execution error: {ex.Message}");
+            
+            // Update plan with failure data
+            if (persistedPlan != null)
+            {
+                persistedPlan.Status = "Failed";
+                persistedPlan.CompletedAt = DateTime.UtcNow;
+                persistedPlan.TotalExecutionTime = DateTime.UtcNow - startTime;
+                persistedPlan.TotalCost = stepResults.Sum(s => s.Cost);
+                persistedPlan.ErrorMessage = ex.Message;
+                persistedPlan.FailedSteps = stepResults.Count(s => s.Status == ExecutionStatus.Failed);
+                
+                await _analyticsRepository.UpdateExecutionPlanAsync(persistedPlan);
+            }
             
             return new ExecutionResult
             {
@@ -632,6 +683,27 @@ public class SemanticKernelOrchestratorService : ISemanticKernelOrchestrator
         {
             _logger.LogInformation("Executing step: {StepName} with tool: {Tool}", step.Name, step.Tool);
             
+            // Persist plan step for analytics
+            var planStepEntity = new PlanStepEntity
+            {
+                ExecutionPlanId = context.PlanId,
+                Order = step.Order,
+                Name = step.Name,
+                Tool = step.Tool,
+                Parameters = JsonConvert.SerializeObject(step.Parameters),
+                Condition = step.Condition,
+                CanExecuteInParallel = step.CanExecuteInParallel,
+                RequiresHumanInput = step.RequiresHumanInput,
+                Timeout = step.Timeout,
+                RetryCount = step.RetryCount,
+                Status = "Running",
+                StartedAt = stepStartTime,
+                Tenant = context.TenantCode,
+                CreatedByUser = new User { Id = context.UserId }
+            };
+            
+            var persistedStep = await _analyticsRepository.CreatePlanStepAsync(planStepEntity);
+            
             // Execute the tool based on step configuration
             var toolResult = await ExecuteToolAsync(step.Tool, step.Parameters, context);
             
@@ -642,6 +714,25 @@ public class SemanticKernelOrchestratorService : ISemanticKernelOrchestrator
             stepResult.Cost = CalculateStepCost(step, stepResult.ExecutionTime);
             stepResult.TokensConsumed = EstimateTokenCount(toolResult?.ToString() ?? "");
             stepResult.CompletedAt = DateTime.UtcNow;
+            
+            // Update persisted step with completion data
+            persistedStep.Status = "Completed";
+            persistedStep.CompletedAt = DateTime.UtcNow;
+            persistedStep.ExecutionTime = stepResult.ExecutionTime;
+            persistedStep.Cost = stepResult.Cost;
+            persistedStep.TokensConsumed = stepResult.TokensConsumed;
+            persistedStep.Result = toolResult?.ToString();
+            
+            await _analyticsRepository.UpdatePlanStepAsync(persistedStep);
+            
+            // Update tool usage analytics
+            await _analyticsRepository.CreateOrUpdateToolUsageAsync(
+                step.Tool, 
+                GetToolCategory(step.Tool), 
+                true, 
+                stepResult.ExecutionTime, 
+                stepResult.Cost, 
+                stepResult.TokensConsumed);
             
             _logger.LogInformation("Step {StepName} completed successfully in {ExecutionTime}ms", 
                 step.Name, stepResult.ExecutionTime.TotalMilliseconds);
@@ -667,6 +758,26 @@ public class SemanticKernelOrchestratorService : ISemanticKernelOrchestrator
             stepResult.Error = ex.Message;
             stepResult.ExecutionTime = DateTime.UtcNow - stepStartTime;
             stepResult.CompletedAt = DateTime.UtcNow;
+            
+            // Update persisted step with failure data
+            if (persistedStep != null)
+            {
+                persistedStep.Status = "Failed";
+                persistedStep.CompletedAt = DateTime.UtcNow;
+                persistedStep.ExecutionTime = stepResult.ExecutionTime;
+                persistedStep.Error = ex.Message;
+                
+                await _analyticsRepository.UpdatePlanStepAsync(persistedStep);
+            }
+            
+            // Update tool usage analytics for failed execution
+            await _analyticsRepository.CreateOrUpdateToolUsageAsync(
+                step.Tool, 
+                GetToolCategory(step.Tool), 
+                false, 
+                stepResult.ExecutionTime, 
+                stepResult.Cost, 
+                stepResult.TokensConsumed);
             
             return new ExecutionResult
             {
@@ -1763,6 +1874,21 @@ validation:error|issue:Tool 'unknown_tool' not found|severity:high|suggestion:Re
 
         // Rough estimation: 1 token ≈ 4 characters for English text
         return content.Length / 4;
+    }
+
+    private string GetToolCategory(string toolName)
+    {
+        return toolName switch
+        {
+            "web_search_tool" => "Search",
+            "document_search_tool" => "Search",
+            "api_caller_tool" => "Integration",
+            "a2a_tool" => "Communication",
+            "mcp_tool" => "Protocol",
+            "data_analyzer_tool" => "Analysis",
+            "general_response_tool" => "Response",
+            _ => "General"
+        };
     }
 
     #endregion

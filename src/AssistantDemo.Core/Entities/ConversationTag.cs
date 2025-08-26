@@ -13,8 +13,5 @@ public class ConversationTag : BaseEntity
     
     public string? Color { get; set; }
     
-    public Guid TenantId { get; set; }
-    public Tenant Tenant { get; set; } = null!;
-    
     public List<Conversation> Conversations { get; set; } = new();
 }

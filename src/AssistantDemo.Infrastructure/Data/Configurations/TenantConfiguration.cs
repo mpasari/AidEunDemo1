@@ -20,24 +20,19 @@ public class TenantConfiguration : IEntityTypeConfiguration<Tenant>
             .HasMaxLength(200)
             .IsUnicode();
             
-        builder.Property(t => t.DisplayName)
+        builder.Property(t => t.Code)
             .IsRequired()
-            .HasMaxLength(200)
-            .IsUnicode();
+            .HasMaxLength(100)
+            .IsUnicode(false);
             
         builder.Property(t => t.Description)
             .IsRequired(false)
-            .HasMaxLength(1000)
+            .HasMaxLength(500)
             .IsUnicode();
             
         builder.Property(t => t.Domain)
             .IsRequired(false)
-            .HasMaxLength(255)
-            .IsUnicode(false);
-            
-        builder.Property(t => t.ConnectionString)
-            .IsRequired(false)
-            .HasMaxLength(1000)
+            .HasMaxLength(100)
             .IsUnicode(false);
             
         builder.Property(t => t.Settings)
@@ -48,19 +43,6 @@ public class TenantConfiguration : IEntityTypeConfiguration<Tenant>
         builder.Property(t => t.IsActive)
             .IsRequired()
             .HasDefaultValue(true);
-            
-        builder.Property(t => t.SubscriptionTier)
-            .IsRequired()
-            .HasMaxLength(50)
-            .IsUnicode(false);
-            
-        builder.Property(t => t.MaxUsers)
-            .IsRequired()
-            .HasDefaultValue(100);
-            
-        builder.Property(t => t.MaxStorageGB)
-            .IsRequired()
-            .HasDefaultValue(100);
             
         builder.Property(t => t.CreatedAt)
             .IsRequired()
@@ -75,18 +57,28 @@ public class TenantConfiguration : IEntityTypeConfiguration<Tenant>
             .HasDefaultValue(false);
         
         // Relationships
-        builder.HasOne(t => t.CreatedByUser)
-            .WithMany()
-            .HasForeignKey(t => t.CreatedBy)
-            .OnDelete(DeleteBehavior.Restrict);
+        builder.HasMany(t => t.Users)
+            .WithOne(u => u.Tenant)
+            .HasForeignKey(u => u.TenantId);
             
-        builder.HasOne(t => t.UpdatedByUser)
-            .WithMany()
-            .HasForeignKey(t => t.UpdatedBy)
-            .OnDelete(DeleteBehavior.Restrict);
+        builder.HasMany(t => t.KnowledgeStores)
+            .WithOne(ks => ks.Tenant)
+            .HasForeignKey(ks => ks.TenantId);
+            
+        builder.HasMany(t => t.Documents)
+            .WithOne(d => d.Tenant)
+            .HasForeignKey(d => d.TenantId);
+            
+        builder.HasMany(t => t.DocumentCollections)
+            .WithOne(dc => dc.Tenant)
+            .HasForeignKey(dc => dc.TenantId);
         
         // Indexes
         builder.HasIndex(t => t.Name)
+            .IsUnique()
+            .HasFilter("[IsDeleted] = 0");
+            
+        builder.HasIndex(t => t.Code)
             .IsUnique()
             .HasFilter("[IsDeleted] = 0");
             
@@ -95,7 +87,6 @@ public class TenantConfiguration : IEntityTypeConfiguration<Tenant>
             .HasFilter("[IsDeleted] = 0 AND [Domain] IS NOT NULL");
             
         builder.HasIndex(t => t.IsActive);
-        builder.HasIndex(t => t.SubscriptionTier);
         builder.HasIndex(t => t.CreatedAt);
         
         // Query filter for soft delete

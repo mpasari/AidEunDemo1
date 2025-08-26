@@ -17,4 +17,8 @@ public class IntentCache : BaseEntity
     public int HitCount { get; set; } = 1;
     public DateTime LastHitAt { get; set; }
     public DateTime ExpiresAt { get; set; }
+    
+    // Additional properties expected by Infrastructure
+    public Guid UserId { get; set; }
+    public User User { get; set; } = null!;
 }

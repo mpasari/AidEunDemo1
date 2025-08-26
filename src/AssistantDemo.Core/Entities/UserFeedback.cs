@@ -18,6 +18,15 @@ public class UserFeedback : BaseEntity
     public Guid? ResolvedBy { get; set; }
     public Dictionary<string, object>? Metadata { get; set; }
     
+    // Additional properties expected by Infrastructure
+    public Guid UserId { get; set; }
+    public User User { get; set; } = null!;
+    public Guid? ConversationId { get; set; }
+    public Guid? MessageId { get; set; }
+    public Guid? WorkflowId { get; set; }
+    public Guid? SystemPromptId { get; set; }
+    public Guid? ToolId { get; set; }
+    
     // Navigation properties
     public Conversation? Conversation { get; set; }
     public Message? Message { get; set; }

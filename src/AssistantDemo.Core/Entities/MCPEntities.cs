@@ -2,16 +2,12 @@ using System.ComponentModel.DataAnnotations;
 
 namespace AssistantDemo.Core.Entities;
 
-public class MCPTool
+public class MCPTool : BaseEntity
 {
-    public Guid Id { get; set; }
     public string Name { get; set; } = string.Empty;
     public string DisplayName { get; set; } = string.Empty;
     public string Description { get; set; } = string.Empty;
     public string TenantCode { get; set; } = string.Empty;
-    public Guid CreatedBy { get; set; }
-    public DateTime CreatedAt { get; set; }
-    public DateTime? UpdatedAt { get; set; }
     public MCPToolStatus Status { get; set; }
     public MCPToolType Type { get; set; }
     public MCPToolConfiguration Configuration { get; set; } = new();
@@ -32,6 +28,18 @@ public class MCPTool
     public string? Version { get; set; }
     public string? Author { get; set; }
     public string? License { get; set; }
+    
+    // Additional properties expected by Infrastructure
+    public string ServerUrl { get; set; } = string.Empty;
+    public int ServerPort { get; set; }
+    public string AuthenticationType { get; set; } = string.Empty;
+    public string AuthenticationConfig { get; set; } = string.Empty;
+    public string Capabilities { get; set; } = string.Empty;
+    public string HealthStatus { get; set; } = string.Empty;
+    public DateTime? LastHealthCheck { get; set; }
+    public int UsageCount { get; set; }
+    public double AverageResponseTime { get; set; }
+    public List<ToolPermission> Permissions { get; set; } = new();
 }
 
 public class MCPToolConfiguration
@@ -82,7 +90,7 @@ public class MCPToolEnvironment
     public Dictionary<string, object> Metadata { get; set; } = new();
 }
 
-public class MCPToolFunction
+public class MCPToolFunction : BaseEntity
 {
     public string Name { get; set; } = string.Empty;
     public string DisplayName { get; set; } = string.Empty;
@@ -97,6 +105,13 @@ public class MCPToolFunction
     public int ExecutionCount { get; set; }
     public double AverageExecutionTime { get; set; }
     public double SuccessRate { get; set; }
+    
+    // Additional properties expected by Infrastructure
+    public string ReturnType { get; set; } = string.Empty;
+    public bool IsPublic { get; set; }
+    public int UsageCount { get; set; }
+    public double AverageResponseTime { get; set; }
+    public string Tags { get; set; } = string.Empty;
 }
 
 public class MCPToolParameter
@@ -300,9 +315,6 @@ public class MCPServer
     public string Name { get; set; } = string.Empty;
     public string Description { get; set; } = string.Empty;
     public string TenantCode { get; set; } = string.Empty;
-    public Guid CreatedBy { get; set; }
-    public DateTime CreatedAt { get; set; }
-    public DateTime? UpdatedAt { get; set; }
     public MCPServerStatus Status { get; set; }
     public MCPServerConfiguration Configuration { get; set; } = new();
     public List<MCPTool> Tools { get; set; } = new();

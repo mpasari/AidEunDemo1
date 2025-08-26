@@ -101,10 +101,8 @@ public class ExecutionStepConfiguration : IEntityTypeConfiguration<ExecutionStep
             .HasDefaultValue(false);
         
         // Relationships
-        builder.HasOne(es => es.Execution)
-            .WithMany(e => e.Steps)
-            .HasForeignKey(es => es.ExecutionId)
-            .OnDelete(DeleteBehavior.Cascade);
+        // Note: ExecutionStep is separate from WorkflowExecutionStep
+        // The relationship should be configured in WorkflowExecutionConfiguration
             
         builder.HasOne(es => es.WorkflowStep)
             .WithMany()
@@ -116,15 +114,7 @@ public class ExecutionStepConfiguration : IEntityTypeConfiguration<ExecutionStep
             .HasForeignKey(es => es.ToolId)
             .OnDelete(DeleteBehavior.SetNull);
             
-        builder.HasOne(es => es.CreatedByUser)
-            .WithMany()
-            .HasForeignKey(es => es.CreatedBy)
-            .OnDelete(DeleteBehavior.Restrict);
-            
-        builder.HasOne(es => es.UpdatedByUser)
-            .WithMany()
-            .HasForeignKey(es => es.UpdatedBy)
-            .OnDelete(DeleteBehavior.Restrict);
+        // Note: CreatedByUser and UpdatedByUser are handled by BaseEntity
         
         // Indexes
         builder.HasIndex(es => new { es.ExecutionId, es.Order });

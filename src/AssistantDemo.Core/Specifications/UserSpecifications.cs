@@ -19,7 +19,7 @@ public class UsersByTenantSpecification : QuerySpecification<User>
 {
     public UsersByTenantSpecification(Guid tenantId)
     {
-        AddCriteria(u => u.TenantId == tenantId);
+        AddCriteria(u => u.Tenant.Id == tenantId);
         AddInclude(u => u.UserRoles);
         AddOrderBy(u => u.Username);
     }

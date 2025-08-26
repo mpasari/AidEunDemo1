@@ -15,6 +15,9 @@ public class DocumentCollection : BaseEntity
     public DateTime? LastUpdatedAt { get; set; }
     public Dictionary<string, object>? Metadata { get; set; }
     
+    // Additional properties expected by KnowledgeStore
+    public List<Guid> DocumentIds { get; set; } = new();
+    
     // Navigation properties
     public Guid KnowledgeStoreId { get; set; }
     public KnowledgeStore KnowledgeStore { get; set; } = null!;

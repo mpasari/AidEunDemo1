@@ -34,7 +34,7 @@ public class AuthService : IAuthService
             }
 
             // Check if user is active
-            if (!await _userService.IsUserActiveAsync(user.Id, user.TenantId))
+            if (!await _userService.IsUserActiveAsync(user.Id, user.Tenant.Id))
             {
                 _logger.LogWarning("User {Username} is not active", username);
                 return new AuthResult { Success = false, ErrorMessage = "User account is not active" };
@@ -48,7 +48,7 @@ public class AuthService : IAuthService
             }
 
             // Get user roles
-            var roles = await _userService.GetUserRolesAsync(user.Id, user.TenantId);
+            var roles = await _userService.GetUserRolesAsync(user.Id, user.Tenant.Id);
             if (!roles.Any())
             {
                 _logger.LogWarning("User {Username} has no roles assigned", username);
@@ -114,7 +114,7 @@ public class AuthService : IAuthService
             };
 
             // Get user roles
-            var roles = await _userService.GetUserRolesAsync(user.Id, user.TenantId);
+            var roles = await _userService.GetUserRolesAsync(user.Id, user.Tenant.Id);
             if (!roles.Any())
             {
                 return new AuthResult { Success = false, ErrorMessage = "User has no roles assigned" };

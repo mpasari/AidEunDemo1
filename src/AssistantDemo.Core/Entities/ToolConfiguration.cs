@@ -7,9 +7,6 @@ public class ToolConfiguration : BaseEntity
     public Guid ToolId { get; set; }
     public Tool Tool { get; set; } = null!;
     
-    public Guid TenantId { get; set; }
-    public Tenant Tenant { get; set; } = null!;
-    
     public Guid? ToolFunctionId { get; set; }
     public ToolFunction? ToolFunction { get; set; }
     

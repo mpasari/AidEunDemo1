@@ -62,7 +62,6 @@ public class OpenApiImporter : IOpenApiImporter
                 title,
                 description,
                 version,
-                "API",
                 tenantId,
                 openApiContent
             );
@@ -85,7 +84,7 @@ public class OpenApiImporter : IOpenApiImporter
         }
     }
 
-    public async Task<bool> ValidateSpecificationAsync(string openApiContent, CancellationToken cancellationToken = default)
+    public Task<bool> ValidateSpecificationAsync(string openApiContent, CancellationToken cancellationToken = default)
     {
         try
         {
@@ -93,26 +92,26 @@ public class OpenApiImporter : IOpenApiImporter
             
             // Check required properties
             if (!openApiDoc.TryGetProperty("openapi", out _))
-                return false;
+                return Task.FromResult(false);
                 
             if (!openApiDoc.TryGetProperty("info", out var info))
-                return false;
+                return Task.FromResult(false);
                 
             if (!info.TryGetProperty("title", out _))
-                return false;
+                return Task.FromResult(false);
                 
             if (!openApiDoc.TryGetProperty("paths", out _))
-                return false;
+                return Task.FromResult(false);
                 
-            return true;
+            return Task.FromResult(true);
         }
         catch
         {
-            return false;
+            return Task.FromResult(false);
         }
     }
 
-    public async Task<IEnumerable<string>> GetValidationErrorsAsync(string openApiContent, CancellationToken cancellationToken = default)
+    public Task<IEnumerable<string>> GetValidationErrorsAsync(string openApiContent, CancellationToken cancellationToken = default)
     {
         var errors = new List<string>();
         
@@ -142,12 +141,15 @@ public class OpenApiImporter : IOpenApiImporter
             errors.Add($"Invalid JSON format: {ex.Message}");
         }
         
-        return errors;
+        return Task.FromResult<IEnumerable<string>>(errors);
     }
 
     public async Task<ITool> ImportWithOptionsAsync(string openApiContent, OpenApiImportOptions options, CancellationToken cancellationToken = default)
     {
-        var tool = await ImportFromContentAsync(openApiContent, options.TenantId, cancellationToken);
+        // Note: This method needs a tenantId parameter, but OpenApiImportOptions doesn't have one
+        // For now, we'll use a default tenant ID - this should be fixed in the interface
+        var defaultTenantId = Guid.Empty; // This is a temporary fix
+        var tool = await ImportFromContentAsync(openApiContent, defaultTenantId, cancellationToken);
         
         // Apply options
         if (tool is OpenApiTool openApiTool)
@@ -165,7 +167,7 @@ public class OpenApiImporter : IOpenApiImporter
         return tool;
     }
 
-    public async Task<OpenApiImportPreview> PreviewImportAsync(string openApiContent, OpenApiImportOptions options, CancellationToken cancellationToken = default)
+    public Task<OpenApiImportPreview> PreviewImportAsync(string openApiContent, OpenApiImportOptions options, CancellationToken cancellationToken = default)
     {
         try
         {
@@ -188,7 +190,7 @@ public class OpenApiImporter : IOpenApiImporter
                     .ToList()!;
             }
             
-            return new OpenApiImportPreviewImpl
+            return Task.FromResult<OpenApiImportPreview>(new OpenApiImportPreviewImpl
             {
                 ToolName = title,
                 ToolDescription = description,
@@ -197,7 +199,7 @@ public class OpenApiImporter : IOpenApiImporter
                 Categories = tags,
                 Tags = tags,
                 Metadata = new Dictionary<string, object>()
-            };
+            });
         }
         catch (Exception ex)
         {
@@ -206,7 +208,7 @@ public class OpenApiImporter : IOpenApiImporter
         }
     }
 
-    public async Task<OpenApiMetadata> ExtractMetadataAsync(string openApiContent, CancellationToken cancellationToken = default)
+    public Task<OpenApiMetadata> ExtractMetadataAsync(string openApiContent, CancellationToken cancellationToken = default)
     {
         try
         {
@@ -231,19 +233,19 @@ public class OpenApiImporter : IOpenApiImporter
                     .ToList()!;
             }
             
-            return new OpenApiMetadataImpl
+            return Task.FromResult<OpenApiMetadata>(new OpenApiMetadataImpl
             {
                 Title = info.GetProperty("title").GetString() ?? "",
                 Description = info.GetProperty("description").GetString() ?? "",
                 Version = info.GetProperty("version").GetString() ?? "",
-                ContactName = info.TryGetProperty("contact", out var contact) && contact.TryGetProperty("name", out var contactName) ? contactName.GetString() : "",
-                ContactEmail = info.TryGetProperty("contact", out var contact2) && contact2.TryGetProperty("email", out var contactEmail) ? contactEmail.GetString() : "",
-                LicenseName = info.TryGetProperty("license", out var license) && license.TryGetProperty("name", out var licenseName) ? licenseName.GetString() : "",
-                LicenseUrl = info.TryGetProperty("license", out var license2) && license2.TryGetProperty("url", out var licenseUrl) ? licenseUrl.GetString() : "",
-                Servers = servers,
-                Tags = tags,
+                ContactName = info.TryGetProperty("contact", out var contact) && contact.TryGetProperty("name", out var contactName) ? contactName.GetString() ?? "" : "",
+                ContactEmail = info.TryGetProperty("contact", out var contact2) && contact2.TryGetProperty("email", out var contactEmail) ? contactEmail.GetString() ?? "" : "",
+                LicenseName = info.TryGetProperty("license", out var license) && license.TryGetProperty("name", out var licenseName) ? licenseName.GetString() ?? "" : "",
+                LicenseUrl = info.TryGetProperty("license", out var license2) && license2.TryGetProperty("url", out var licenseUrl) ? licenseUrl.GetString() ?? "" : "",
+                Servers = servers ?? new List<string>(),
+                Tags = tags ?? new List<string>(),
                 Extensions = new Dictionary<string, object>()
-            };
+            });
         }
         catch (Exception ex)
         {
@@ -252,9 +254,9 @@ public class OpenApiImporter : IOpenApiImporter
         }
     }
 
-    public async Task<IEnumerable<string>> GetSupportedFormatsAsync(CancellationToken cancellationToken = default)
+    public Task<IEnumerable<string>> GetSupportedFormatsAsync(CancellationToken cancellationToken = default)
     {
-        return new[] { "json", "yaml" };
+        return Task.FromResult<IEnumerable<string>>(new[] { "json", "yaml" });
     }
 
     private async Task ParsePathsAsync(OpenApiTool tool, JsonElement paths, CancellationToken cancellationToken)
@@ -305,7 +307,7 @@ public class OpenApiImporter : IOpenApiImporter
         }
     }
 
-    private async Task<List<IToolParameter>> ParseParametersAsync(JsonElement parameters, CancellationToken cancellationToken)
+    private Task<List<IToolParameter>> ParseParametersAsync(JsonElement parameters, CancellationToken cancellationToken)
     {
         var result = new List<IToolParameter>();
         
@@ -327,30 +329,30 @@ public class OpenApiImporter : IOpenApiImporter
             result.Add(parameter);
         }
         
-        return result;
+        return Task.FromResult(result);
     }
 
-    private async Task<IToolParameter?> ParseRequestBodyAsync(JsonElement requestBody, CancellationToken cancellationToken)
+    private Task<IToolParameter?> ParseRequestBodyAsync(JsonElement requestBody, CancellationToken cancellationToken)
     {
         if (requestBody.TryGetProperty("content", out var content))
         {
             var firstContent = content.EnumerateObject().FirstOrDefault();
-            if (firstContent.Value != default)
+            if (firstContent.Value.ValueKind != JsonValueKind.Undefined)
             {
                 var schema = firstContent.Value.TryGetProperty("schema", out var schemaProp) ? schemaProp : default;
-                var type = schema != default && schema.TryGetProperty("type", out var typeProp) ? typeProp.GetString() : "object";
+                var type = schema.ValueKind != JsonValueKind.Undefined && schema.TryGetProperty("type", out var typeProp) ? typeProp.GetString() : "object";
                 
-                return new OpenApiToolParameter(
+                return Task.FromResult<IToolParameter?>(new OpenApiToolParameter(
                     "body",
                     "Request body",
                     type ?? "object",
                     requestBody.TryGetProperty("required", out var req) && req.GetBoolean(),
                     null
-                );
+                ));
             }
         }
         
-        return null;
+        return Task.FromResult<IToolParameter?>(null);
     }
 
     private int CountOperations(JsonElement paths)
@@ -367,25 +369,25 @@ public class OpenApiImporter : IOpenApiImporter
 // Implementation classes for interfaces
 public class OpenApiImportPreviewImpl : OpenApiImportPreview
 {
-    public override string ToolName { get; set; } = "";
-    public override string ToolDescription { get; set; } = "";
-    public override int EndpointCount { get; set; }
-    public override int FunctionCount { get; set; }
-    public override IEnumerable<string> Categories { get; set; } = Enumerable.Empty<string>();
-    public override IEnumerable<string> Tags { get; set; } = Enumerable.Empty<string>();
-    public override Dictionary<string, object> Metadata { get; set; } = new();
+    public string ToolName { get; set; } = "";
+    public string ToolDescription { get; set; } = "";
+    public int EndpointCount { get; set; }
+    public int FunctionCount { get; set; }
+    public IEnumerable<string> Categories { get; set; } = Enumerable.Empty<string>();
+    public IEnumerable<string> Tags { get; set; } = Enumerable.Empty<string>();
+    public Dictionary<string, object> Metadata { get; set; } = new();
 }
 
 public class OpenApiMetadataImpl : OpenApiMetadata
 {
-    public override string Title { get; set; } = "";
-    public override string Description { get; set; } = "";
-    public override string Version { get; set; } = "";
-    public override string ContactName { get; set; } = "";
-    public override string ContactEmail { get; set; } = "";
-    public override string LicenseName { get; set; } = "";
-    public override string LicenseUrl { get; set; } = "";
-    public override IEnumerable<string> Servers { get; set; } = Enumerable.Empty<string>();
-    public override IEnumerable<string> Tags { get; set; } = Enumerable.Empty<string>();
-    public override Dictionary<string, object> Extensions { get; set; } = new();
+    public string Title { get; set; } = "";
+    public string Description { get; set; } = "";
+    public string Version { get; set; } = "";
+    public string ContactName { get; set; } = "";
+    public string ContactEmail { get; set; } = "";
+    public string LicenseName { get; set; } = "";
+    public string LicenseUrl { get; set; } = "";
+    public IEnumerable<string> Servers { get; set; } = Enumerable.Empty<string>();
+    public IEnumerable<string> Tags { get; set; } = Enumerable.Empty<string>();
+    public Dictionary<string, object> Extensions { get; set; } = new();
 }

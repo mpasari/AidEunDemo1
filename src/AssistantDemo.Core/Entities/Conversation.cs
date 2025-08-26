@@ -23,9 +23,6 @@ public class Conversation : BaseEntity
     
     public DateTime? ArchivedAt { get; set; }
     
-    public Guid TenantId { get; set; }
-    public Tenant Tenant { get; set; } = null!;
-    
     public Guid UserId { get; set; }
     public User User { get; set; } = null!;
     
@@ -37,6 +34,19 @@ public class Conversation : BaseEntity
     public List<ConversationMessage> Messages { get; set; } = new();
     
     public List<ExecutionPlan> ExecutionPlans { get; set; } = new();
+    
+    // Additional properties expected by Infrastructure
+    public KnowledgeStore? KnowledgeStore { get; set; }
+    
+    // Additional properties expected by Infrastructure
+    public ConversationStatus Status { get; set; }
+    public ConversationType Type { get; set; }
+    public bool IsArchived { get; set; }
+    public Dictionary<string, object> Metadata { get; set; } = new();
+    public DateTime? LastMessageAt { get; set; }
+    public int MessageCount { get; set; }
+    public int TotalTokens { get; set; }
+    public double TotalCost { get; set; }
 }
 
 public enum ConversationState
@@ -46,4 +56,22 @@ public enum ConversationState
     Favorite,
     Archived,
     Deleted
+}
+
+public enum ConversationStatus
+{
+    Active,
+    Paused,
+    Completed,
+    Archived,
+    Deleted
+}
+
+public enum ConversationType
+{
+    Chat,
+    Task,
+    Support,
+    Training,
+    Custom
 }

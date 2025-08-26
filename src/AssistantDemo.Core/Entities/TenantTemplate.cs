@@ -4,13 +4,10 @@ namespace AssistantDemo.Core.Entities;
 
 public class TenantTemplate : BaseTemplate
 {
-    public Guid? SystemTemplateId { get; set; }
-    public SystemTemplate? SystemTemplate { get; set; }
-    
-    public Guid TenantId { get; set; }
-    public Tenant Tenant { get; set; } = null!;
-    
-    public bool IsOverride { get; set; } = false;
-    
-    public List<UserTemplate> UserOverrides { get; set; } = new();
+    // Additional properties expected by Infrastructure
+    public string TemplateType { get; set; } = string.Empty;
+    public string Configuration { get; set; } = string.Empty;
+    public bool IsDefault { get; set; }
+    public int SortOrder { get; set; }
+    public int UsageCount { get; set; }
 }

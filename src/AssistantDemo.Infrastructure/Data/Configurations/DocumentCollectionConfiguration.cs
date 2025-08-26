@@ -73,25 +73,14 @@ public class DocumentCollectionConfiguration : IEntityTypeConfiguration<Document
             .HasDefaultValue(false);
         
         // Relationships
-        builder.HasOne(dc => dc.Tenant)
-            .WithMany(t => t.DocumentCollections)
-            .HasForeignKey(dc => dc.TenantId)
-            .OnDelete(DeleteBehavior.Restrict);
-            
         builder.HasOne(dc => dc.KnowledgeStore)
             .WithMany(ks => ks.Collections)
             .HasForeignKey(dc => dc.KnowledgeStoreId)
             .OnDelete(DeleteBehavior.Restrict);
             
-        builder.HasOne(dc => dc.CreatedByUser)
-            .WithMany()
-            .HasForeignKey(dc => dc.CreatedBy)
-            .OnDelete(DeleteBehavior.Restrict);
-            
-        builder.HasOne(dc => dc.UpdatedByUser)
-            .WithMany()
-            .HasForeignKey(dc => dc.UpdatedBy)
-            .OnDelete(DeleteBehavior.Restrict);
+        builder.HasMany(dc => dc.Documents)
+            .WithOne(d => d.Collection)
+            .HasForeignKey(d => d.CollectionId);
         
         // Indexes
         builder.HasIndex(dc => new { dc.Name, dc.TenantId })

@@ -18,8 +18,6 @@ public class ConversationFolder : BaseEntity
     
     public List<Conversation> Conversations { get; set; } = new();
     
-    public Guid TenantId { get; set; }
-    public Tenant Tenant { get; set; } = null!;
     
     public Guid UserId { get; set; }
     public User User { get; set; } = null!;

@@ -11,13 +11,21 @@ public abstract class BaseEntity
     
     public DateTime? UpdatedAt { get; set; }
     
-    public string CreatedBy { get; set; } = string.Empty;
+    public User CreatedByUser { get; set; } = null!;
     
-    public string? UpdatedBy { get; set; }
+    public User? UpdatedByUser { get; set; }
     
     public bool IsDeleted { get; set; }
     
     public DateTime? DeletedAt { get; set; }
     
-    public string? DeletedBy { get; set; }
+    public User? DeletedByUser { get; set; }
+    
+    public Tenant Tenant { get; set; } = null!;
+    
+    // Computed properties for backward compatibility
+    public Guid CreatedBy => CreatedByUser.Id;
+    public Guid? UpdatedBy => UpdatedByUser?.Id;
+    public Guid? DeletedBy => DeletedByUser?.Id;
+    public Guid TenantId => Tenant.Id;
 }

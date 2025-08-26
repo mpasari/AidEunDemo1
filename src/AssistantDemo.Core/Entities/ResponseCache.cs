@@ -17,4 +17,8 @@ public class ResponseCache : BaseEntity
     public DateTime LastHitAt { get; set; }
     public DateTime ExpiresAt { get; set; }
     public Dictionary<string, object>? Metadata { get; set; }
+    
+    // Additional properties expected by Infrastructure
+    public Guid UserId { get; set; }
+    public User User { get; set; } = null!;
 }

@@ -25,4 +25,9 @@ public class Environment : BaseEntity
     public Dictionary<string, string> Configuration { get; set; } = new();
     
     public List<ToolEnvironment> ToolEnvironments { get; set; } = new();
+    
+    // Additional properties expected by Infrastructure
+    public string DisplayName { get; set; } = string.Empty;
+    public string Type { get; set; } = string.Empty;
+    public int SortOrder { get; set; }
 }

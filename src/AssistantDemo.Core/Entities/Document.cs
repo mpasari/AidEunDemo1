@@ -24,8 +24,6 @@ public class Document : BaseEntity
     public DateTime? LastAccessedAt { get; set; }
     
     // Navigation properties
-    public Guid KnowledgeStoreId { get; set; }
-    public KnowledgeStore KnowledgeStore { get; set; } = null!;
     public Guid? CollectionId { get; set; }
     public DocumentCollection? Collection { get; set; }
     public Guid UploadedBy { get; set; }

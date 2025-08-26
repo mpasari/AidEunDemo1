@@ -33,4 +33,14 @@ public class ToolFunction : BaseEntity
     public List<ToolConfiguration> ToolConfigurations { get; set; } = new();
     
     public Dictionary<string, object> Metadata { get; set; } = new();
+    
+    // Additional properties expected by Infrastructure
+    public string DisplayName { get; set; } = string.Empty;
+    public string Parameters { get; set; } = string.Empty;
+    public string ReturnType { get; set; } = string.Empty;
+    public bool IsPublic { get; set; }
+    public int UsageCount { get; set; }
+    public double SuccessRate { get; set; }
+    public double AverageResponseTime { get; set; }
+    public string Tags { get; set; } = string.Empty;
 }

@@ -113,10 +113,8 @@ public class DocumentConfiguration : IEntityTypeConfiguration<Document>
             .HasForeignKey(d => d.TenantId)
             .OnDelete(DeleteBehavior.Restrict);
             
-        builder.HasOne(d => d.KnowledgeStore)
-            .WithMany(ks => ks.Documents)
-            .HasForeignKey(d => d.KnowledgeStoreId)
-            .OnDelete(DeleteBehavior.Restrict);
+        // Note: Document entity is separate from KnowledgeDocument
+        // KnowledgeStore relationship is handled through KnowledgeDocument entity
             
         builder.HasOne(d => d.Collection)
             .WithMany(c => c.Documents)
@@ -127,16 +125,6 @@ public class DocumentConfiguration : IEntityTypeConfiguration<Document>
             .WithMany(u => u.Documents)
             .HasForeignKey(d => d.UploadedBy)
             .OnDelete(DeleteBehavior.Restrict);
-            
-        builder.HasOne(d => d.CreatedByUser)
-            .WithMany()
-            .HasForeignKey(d => d.CreatedBy)
-            .OnDelete(DeleteBehavior.Restrict);
-            
-        builder.HasOne(d => d.UpdatedByUser)
-            .WithMany()
-            .HasForeignKey(d => d.UpdatedBy)
-            .OnDelete(DeleteBehavior.Restrict);
         
         // Indexes
         builder.HasIndex(d => new { d.Name, d.TenantId });
@@ -146,7 +134,7 @@ public class DocumentConfiguration : IEntityTypeConfiguration<Document>
         builder.HasIndex(d => new { d.TenantId, d.Status });
         builder.HasIndex(d => new { d.TenantId, d.ProcessingStatus });
         builder.HasIndex(d => new { d.TenantId, d.IsIndexed });
-        builder.HasIndex(d => new { d.KnowledgeStoreId, d.Status });
+
         builder.HasIndex(d => new { d.CollectionId, d.Status });
         builder.HasIndex(d => d.FileSize);
         builder.HasIndex(d => d.VectorCount);

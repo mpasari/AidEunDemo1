@@ -1,6 +1,7 @@
 using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Storage;
 using AssistantDemo.Core.Interfaces;
+using AssistantDemo.Infrastructure.Data.Repositories;
 
 namespace AssistantDemo.Infrastructure.Data;
 

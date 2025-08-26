@@ -32,7 +32,7 @@ public class JwtService : IJwtService
             new(ClaimTypes.Email, user.Email),
             new("tenant_code", tenantCode),
             new("user_id", user.Id.ToString()),
-            new("tenant_id", user.TenantId.ToString())
+            new("tenant_id", user.Tenant.Id.ToString())
         };
 
         // Add roles as claims

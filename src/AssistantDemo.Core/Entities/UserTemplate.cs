@@ -13,4 +13,11 @@ public class UserTemplate : BaseTemplate
     public bool IsOverride { get; set; } = false;
     
     public bool IsPersonal { get; set; } = true;
+    
+    // Additional properties expected by Infrastructure
+    public string TemplateType { get; set; } = string.Empty;
+    public string Configuration { get; set; } = string.Empty;
+    public bool IsDefault { get; set; }
+    public int SortOrder { get; set; }
+    public int UsageCount { get; set; }
 }

@@ -29,10 +29,10 @@ public class UserService : IUserService
                 Email = "admin@assistantdemo.com",
                 FirstName = "System",
                 LastName = "Administrator",
-                TenantId = Guid.NewGuid(), // System tenant ID
+                TenantId = new Tenant { Id = Guid.NewGuid(), // System tenant ID
                 IsActive = true,
                 CreatedAt = DateTime.UtcNow,
-                CreatedBy = "system"
+                CreatedByUser = "system"
             };
         }
 
@@ -45,10 +45,10 @@ public class UserService : IUserService
                 Email = "tenantadmin@demo.com",
                 FirstName = "Tenant",
                 LastName = "Administrator",
-                TenantId = Guid.NewGuid(), // Demo tenant ID
+                Tenant = new Tenant { Id = Guid.NewGuid() }, // Demo tenant ID
                 IsActive = true,
                 CreatedAt = DateTime.UtcNow,
-                CreatedBy = "system"
+                CreatedByUser = "system"
             };
         }
 
@@ -61,7 +61,7 @@ public class UserService : IUserService
                 Email = "user@demo.com",
                 FirstName = "Normal",
                 LastName = "User",
-                TenantId = Guid.NewGuid(), // Demo tenant ID
+                TenantId = new Tenant { Id = Guid.NewGuid(), // Demo tenant ID
                 IsActive = true,
                 CreatedAt = DateTime.UtcNow,
                 CreatedBy = "system"

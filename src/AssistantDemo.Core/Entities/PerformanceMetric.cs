@@ -13,4 +13,8 @@ public class PerformanceMetric : BaseEntity
     public DateTime Timestamp { get; set; }
     public string Interval { get; set; } = "Instant";
     public string Source { get; set; } = string.Empty;
+    
+    // Additional properties expected by Infrastructure
+    public Guid UserId { get; set; }
+    public User User { get; set; } = null!;
 }

@@ -2,18 +2,16 @@ using System.ComponentModel.DataAnnotations;
 
 namespace AssistantDemo.Core.Entities;
 
-public class Workflow
+public class Workflow : BaseEntity
 {
-    public Guid Id { get; set; }
     public string Name { get; set; } = string.Empty;
     public string Description { get; set; } = string.Empty;
     public string TenantCode { get; set; } = string.Empty;
-    public Guid CreatedBy { get; set; }
-    public DateTime CreatedAt { get; set; }
-    public DateTime? UpdatedAt { get; set; }
     public WorkflowStatus Status { get; set; }
     public WorkflowVersion CurrentVersion { get; set; } = new();
     public List<WorkflowVersion> Versions { get; set; } = new();
+    public List<WorkflowExecution> Executions { get; set; } = new();
+    public List<WorkflowStep> Steps { get; set; } = new();
     public Dictionary<string, object> Metadata { get; set; } = new();
     public List<WorkflowTag> Tags { get; set; } = new();
     public bool IsPublic { get; set; }
@@ -22,6 +20,16 @@ public class Workflow
     public int ExecutionCount { get; set; }
     public double AverageExecutionTime { get; set; }
     public double SuccessRate { get; set; }
+    
+    // Additional properties expected by Infrastructure
+    public string Version { get; set; } = string.Empty;
+    public string WorkflowType { get; set; } = string.Empty;
+    public string Definition { get; set; } = string.Empty;
+    public bool IsActive { get; set; }
+    public bool IsPublished { get; set; }
+    public DateTime? PublishedAt { get; set; }
+    public string? PublishedBy { get; set; }
+    public User? PublishedByUser { get; set; }
 }
 
 public class WorkflowVersion
@@ -246,13 +254,13 @@ public enum WorkflowConnectionType
 }
 
 // Workflow Execution Entities
-public class WorkflowExecution
+public class WorkflowExecution : BaseEntity
 {
-    public Guid Id { get; set; }
     public Guid WorkflowId { get; set; }
+    public Workflow Workflow { get; set; } = null!;
     public Guid WorkflowVersionId { get; set; }
-    public string TenantCode { get; set; } = string.Empty;
     public Guid StartedBy { get; set; }
+    public User User { get; set; } = null!;
     public DateTime StartedAt { get; set; }
     public DateTime? CompletedAt { get; set; }
     public WorkflowExecutionStatus Status { get; set; }
@@ -263,6 +271,36 @@ public class WorkflowExecution
     public TimeSpan TotalExecutionTime { get; set; }
     public double TotalCost { get; set; }
     public Dictionary<string, object> Metadata { get; set; } = new();
+    
+    // Additional properties expected by Infrastructure
+    public Guid UserId { get; set; }
+    public Guid? CancelledBy { get; set; }
+    public Guid? ConversationId { get; set; }
+    public ExecutionType ExecutionType { get; set; }
+    public int Priority { get; set; }
+    public DateTime? CancelledAt { get; set; }
+    public User? CancelledByUser { get; set; }
+    public DateTime? TimeoutAt { get; set; }
+    public TimeSpan? EstimatedDuration { get; set; }
+    public TimeSpan? ActualDuration { get; set; }
+    public double Progress { get; set; }
+    public int StepCount { get; set; }
+    public int CompletedSteps { get; set; }
+    public int FailedSteps { get; set; }
+    public int SkippedSteps { get; set; }
+    public int TotalTokens { get; set; }
+    public string? ErrorMessage { get; set; }
+    public string? ErrorCode { get; set; }
+    public Conversation? Conversation { get; set; }
+}
+
+public enum ExecutionType
+{
+    Manual,
+    Scheduled,
+    Webhook,
+    Event,
+    API
 }
 
 public class WorkflowExecutionStep

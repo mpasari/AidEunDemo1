@@ -15,4 +15,8 @@ public class UserRole : BaseEntity
     public string AssignedBy { get; set; } = string.Empty;
     
     public DateTime? ExpiresAt { get; set; }
+    
+    // Additional properties expected by Infrastructure
+    public bool IsActive { get; set; } = true;
+    public User AssignedByUser { get; set; } = null!;
 }

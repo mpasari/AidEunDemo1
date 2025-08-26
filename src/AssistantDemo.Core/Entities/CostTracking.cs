@@ -24,6 +24,15 @@ public class CostTracking : BaseEntity
     public Dictionary<string, object>? Metadata { get; set; }
     public DateTime Timestamp { get; set; }
     
+    // Additional properties expected by Infrastructure
+    public Guid UserId { get; set; }
+    public User User { get; set; } = null!;
+    public Guid? ConversationId { get; set; }
+    public Guid? WorkflowId { get; set; }
+    public Guid? ExecutionId { get; set; }
+    public Guid? StepId { get; set; }
+    public Guid? ToolId { get; set; }
+
     // Navigation properties
     public Conversation? Conversation { get; set; }
     public Workflow? Workflow { get; set; }

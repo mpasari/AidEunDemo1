@@ -2,20 +2,15 @@ using System.ComponentModel.DataAnnotations;
 
 namespace AssistantDemo.Core.Entities;
 
-public class KnowledgeStore
+public class KnowledgeStore : BaseEntity
 {
-    public Guid Id { get; set; }
     public string Name { get; set; } = string.Empty;
     public string Description { get; set; } = string.Empty;
-    public string TenantCode { get; set; } = string.Empty;
-    public Guid CreatedBy { get; set; }
-    public DateTime CreatedAt { get; set; }
-    public DateTime? UpdatedAt { get; set; }
     public KnowledgeStoreStatus Status { get; set; }
     public KnowledgeStoreType Type { get; set; }
     public KnowledgeStoreConfiguration Configuration { get; set; } = new();
     public List<KnowledgeDocument> Documents { get; set; } = new();
-    public List<KnowledgeCollection> Collections { get; set; } = new();
+    public List<DocumentCollection> Collections { get; set; } = new();
     public List<KnowledgeStoreTag> Tags { get; set; } = new();
     public Dictionary<string, object> Metadata { get; set; } = new();
     public bool IsPublic { get; set; }
@@ -25,9 +20,16 @@ public class KnowledgeStore
     public List<string> SupportedLanguages { get; set; } = new();
     public int DocumentCount { get; set; }
     public long TotalSize { get; set; }
+    public long TotalSizeBytes { get; set; }
     public DateTime? LastIndexed { get; set; }
+    public DateTime? LastIndexedAt { get; set; }
     public DateTime? LastSearched { get; set; }
     public int SearchCount { get; set; }
+    public string IndexingStatus { get; set; } = "NotStarted";
+    public double AverageSearchTime { get; set; }
+    
+    // Computed property for backward compatibility with Infrastructure
+    public List<DocumentCollection> DocumentCollections => Collections;
 }
 
 public class KnowledgeStoreConfiguration
@@ -49,18 +51,18 @@ public class KnowledgeStoreConfiguration
     public Dictionary<string, object> SecuritySettings { get; set; } = new();
 }
 
-public class KnowledgeDocument
+public class KnowledgeDocument : BaseEntity
 {
-    public Guid Id { get; set; }
     public Guid KnowledgeStoreId { get; set; }
+    public KnowledgeStore KnowledgeStore { get; set; } = null!;
     public string Name { get; set; } = string.Empty;
     public string OriginalFileName { get; set; } = string.Empty;
     public string ContentType { get; set; } = string.Empty;
     public string FileExtension { get; set; } = string.Empty;
     public long FileSize { get; set; }
     public string ContentHash { get; set; } = string.Empty;
-    public string TenantCode { get; set; } = string.Empty;
     public Guid UploadedBy { get; set; }
+    public User UploadedByUser { get; set; } = null!;
     public DateTime UploadedAt { get; set; }
     public DateTime? ProcessedAt { get; set; }
     public DateTime? IndexedAt { get; set; }
@@ -79,10 +81,10 @@ public class KnowledgeDocument
     public DateTime? LastAccessed { get; set; }
 }
 
-public class DocumentChunk
+public class DocumentChunk : BaseEntity
 {
-    public Guid Id { get; set; }
     public Guid DocumentId { get; set; }
+    public KnowledgeDocument Document { get; set; } = null!;
     public int ChunkIndex { get; set; }
     public string Content { get; set; } = string.Empty;
     public string ContentHash { get; set; } = string.Empty;
@@ -90,7 +92,6 @@ public class DocumentChunk
     public int CharacterCount { get; set; }
     public List<double> Embedding { get; set; } = new();
     public string? EmbeddingModel { get; set; }
-    public DateTime CreatedAt { get; set; }
     public Dictionary<string, object> Metadata { get; set; } = new();
     public string? Summary { get; set; }
     public List<string> Keywords { get; set; } = new();
@@ -129,31 +130,9 @@ public class DocumentProcessingResult
     public string? ProcessingLog { get; set; }
 }
 
-public class KnowledgeCollection
-{
-    public Guid Id { get; set; }
-    public Guid KnowledgeStoreId { get; set; }
-    public string Name { get; set; } = string.Empty;
-    public string Description { get; set; } = string.Empty;
-    public string TenantCode { get; set; } = string.Empty;
-    public Guid CreatedBy { get; set; }
-    public DateTime CreatedAt { get; set; }
-    public DateTime? UpdatedAt { get; set; }
-    public bool IsActive { get; set; }
-    public bool IsPublic { get; set; }
-    public List<Guid> DocumentIds { get; set; } = new();
-    public List<KnowledgeCollectionTag> Tags { get; set; } = new();
-    public Dictionary<string, object> Metadata { get; set; } = new();
-    public int DocumentCount { get; set; }
-    public DateTime? LastUpdated { get; set; }
-}
 
-public class KnowledgeCollectionTag
-{
-    public string Name { get; set; } = string.Empty;
-    public string Color { get; set; } = string.Empty;
-    public string? Description { get; set; }
-}
+
+
 
 public class KnowledgeStoreTag
 {

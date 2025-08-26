@@ -19,10 +19,10 @@ public class Role : BaseEntity
     
     public bool IsSystemRole { get; set; } = false;
     
-    public Guid TenantId { get; set; }
-    public Tenant Tenant { get; set; } = null!;
-    
     public List<UserRole> UserRoles { get; set; } = new();
     
     public List<RolePermission> RolePermissions { get; set; } = new();
+    
+    // Additional properties expected by Infrastructure
+    public List<Permission> Permissions { get; set; } = new();
 }

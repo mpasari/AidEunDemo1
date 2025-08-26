@@ -22,10 +22,16 @@ public class KnowledgeStoreRepository : Repository<KnowledgeStore>, IKnowledgeSt
 
     public async Task<IEnumerable<KnowledgeStore>> GetByTypeAsync(string type, CancellationToken cancellationToken = default)
     {
+        // Parse the string to enum value
+        if (!Enum.TryParse<KnowledgeStoreType>(type, true, out var storeType))
+        {
+            return Enumerable.Empty<KnowledgeStore>();
+        }
+        
         return await _dbSet
             .Include(ks => ks.Documents)
             .Include(ks => ks.DocumentCollections)
-            .Where(ks => ks.Type == type && !ks.IsDeleted)
+            .Where(ks => ks.Type == storeType && !ks.IsDeleted)
             .OrderBy(ks => ks.Name)
             .ToListAsync(cancellationToken);
     }
@@ -48,7 +54,7 @@ public class KnowledgeStoreRepository : Repository<KnowledgeStore>, IKnowledgeSt
             .Where(ks => ks.TenantId == tenantId && !ks.IsDeleted && (
                 ks.Name.ToLower().Contains(normalizedSearchTerm) ||
                 ks.Description.ToLower().Contains(normalizedSearchTerm) ||
-                ks.Type.ToLower().Contains(normalizedSearchTerm)
+                ks.Type.ToString().ToLower().Contains(normalizedSearchTerm)
             ))
             .OrderBy(ks => ks.Name)
             .ToListAsync(cancellationToken);

@@ -4,9 +4,9 @@ using AssistantDemo.Core.Entities;
 
 namespace AssistantDemo.Infrastructure.Data.Configurations;
 
-public class EnvironmentConfiguration : IEntityTypeConfiguration<Environment>
+public class EnvironmentConfiguration : IEntityTypeConfiguration<AssistantDemo.Core.Entities.Environment>
 {
-    public void Configure(EntityTypeBuilder<Environment> builder)
+    public void Configure(EntityTypeBuilder<AssistantDemo.Core.Entities.Environment> builder)
     {
         builder.ToTable("Environments");
         

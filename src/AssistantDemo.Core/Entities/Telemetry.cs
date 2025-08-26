@@ -28,4 +28,8 @@ public class Telemetry : BaseEntity
     public Workflow? Workflow { get; set; }
     public ExecutionStep? Step { get; set; }
     public MCPTool? MCPTool { get; set; }
+
+    // Additional properties expected by Infrastructure
+    public Guid UserId { get; set; }
+    public User User { get; set; } = null!;
 }

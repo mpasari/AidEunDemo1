@@ -2,16 +2,11 @@ using System.ComponentModel.DataAnnotations;
 
 namespace AssistantDemo.Core.Entities;
 
-public class SystemPrompt
+public class SystemPrompt : BaseEntity
 {
-    public Guid Id { get; set; }
     public string Name { get; set; } = string.Empty;
     public string Description { get; set; } = string.Empty;
     public string Category { get; set; } = string.Empty; // system, intent, planning, execution, evaluation, etc.
-    public string TenantCode { get; set; } = string.Empty;
-    public Guid CreatedBy { get; set; }
-    public DateTime CreatedAt { get; set; }
-    public DateTime? UpdatedAt { get; set; }
     public PromptStatus Status { get; set; }
     public SystemPromptVersion CurrentVersion { get; set; } = new();
     public List<SystemPromptVersion> Versions { get; set; } = new();
@@ -25,6 +20,17 @@ public class SystemPrompt
     public int UsageCount { get; set; }
     public double AverageEffectivenessScore { get; set; }
     public DateTime? LastUsed { get; set; }
+    
+    // Additional properties expected by Infrastructure
+    public string Content { get; set; } = string.Empty;
+    public string Version { get; set; } = string.Empty;
+    public bool IsActive { get; set; }
+    public bool IsPublished { get; set; }
+    public DateTime? PublishedAt { get; set; }
+    public string? PublishedBy { get; set; }
+    public double AverageRating { get; set; }
+    public int FeedbackCount { get; set; }
+    public User? PublishedByUser { get; set; }
 }
 
 public class SystemPromptVersion
@@ -37,7 +43,6 @@ public class SystemPromptVersion
     public string Content { get; set; } = string.Empty;
     public string ContentHash { get; set; } = string.Empty;
     public DateTime CreatedAt { get; set; }
-    public Guid CreatedBy { get; set; }
     public bool IsActive { get; set; }
     public bool IsPublished { get; set; }
     public DateTime? PublishedAt { get; set; }
@@ -141,16 +146,12 @@ public class PromptFeedback
     public DateTime? ResolvedAt { get; set; }
 }
 
-public class PromptTemplate
+public class PromptTemplate : BaseEntity
 {
-    public Guid Id { get; set; }
     public string Name { get; set; } = string.Empty;
     public string Description { get; set; } = string.Empty;
     public string Category { get; set; } = string.Empty;
     public string TenantCode { get; set; } = string.Empty;
-    public Guid CreatedBy { get; set; }
-    public DateTime CreatedAt { get; set; }
-    public DateTime? UpdatedAt { get; set; }
     public bool IsPublic { get; set; }
     public bool IsActive { get; set; }
     public string TemplateContent { get; set; } = string.Empty;

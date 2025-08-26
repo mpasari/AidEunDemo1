@@ -35,19 +35,17 @@ public class UserConfiguration : IEntityTypeConfiguration<User>
             .HasMaxLength(100)
             .IsUnicode();
             
-        builder.Property(u => u.PasswordHash)
-            .IsRequired()
-            .HasMaxLength(255)
-            .IsUnicode(false);
-            
-        builder.Property(u => u.PasswordSalt)
-            .IsRequired()
-            .HasMaxLength(255)
-            .IsUnicode(false);
+        builder.Property(u => u.DisplayName)
+            .HasMaxLength(500)
+            .IsUnicode();
             
         builder.Property(u => u.IsActive)
             .IsRequired()
             .HasDefaultValue(true);
+            
+        builder.Property(u => u.IsSystemUser)
+            .IsRequired()
+            .HasDefaultValue(false);
             
         builder.Property(u => u.LastLoginAt)
             .IsRequired(false);
@@ -68,16 +66,6 @@ public class UserConfiguration : IEntityTypeConfiguration<User>
         builder.HasOne(u => u.Tenant)
             .WithMany(t => t.Users)
             .HasForeignKey(u => u.TenantId)
-            .OnDelete(DeleteBehavior.Restrict);
-            
-        builder.HasOne(u => u.CreatedByUser)
-            .WithMany()
-            .HasForeignKey(u => u.CreatedBy)
-            .OnDelete(DeleteBehavior.Restrict);
-            
-        builder.HasOne(u => u.UpdatedByUser)
-            .WithMany()
-            .HasForeignKey(u => u.UpdatedBy)
             .OnDelete(DeleteBehavior.Restrict);
         
         // Indexes

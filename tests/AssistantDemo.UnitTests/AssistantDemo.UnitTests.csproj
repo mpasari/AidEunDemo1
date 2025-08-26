@@ -19,6 +19,7 @@
   <ItemGroup>
     <ProjectReference Include="..\..\src\AssistantDemo.Core\AssistantDemo.Core.csproj" />
     <ProjectReference Include="..\..\src\AssistantDemo.Application\AssistantDemo.Application.csproj" />
+    <ProjectReference Include="..\..\src\AssistantDemo.Infrastructure\AssistantDemo.Infrastructure.csproj" />
     <ProjectReference Include="..\..\src\AssistantDemo.Auth\AssistantDemo.Auth.csproj" />
   </ItemGroup>
 

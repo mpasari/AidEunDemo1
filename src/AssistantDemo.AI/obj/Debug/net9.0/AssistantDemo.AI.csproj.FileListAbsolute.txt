@@ -15,3 +15,6 @@ C:\Projects\AssistantDemo1\src\AssistantDemo.AI\obj\Debug\net9.0\AssistantDemo.A
 C:\Projects\AssistantDemo1\src\AssistantDemo.AI\obj\Debug\net9.0\refint\AssistantDemo.AI.dll
 C:\Projects\AssistantDemo1\src\AssistantDemo.AI\obj\Debug\net9.0\AssistantDemo.AI.pdb
 C:\Projects\AssistantDemo1\src\AssistantDemo.AI\obj\Debug\net9.0\ref\AssistantDemo.AI.dll
+C:\Projects\AssistantDemo1\src\AssistantDemo.AI\obj\Debug\net9.0\rpswa.dswa.cache.json
+C:\Projects\AssistantDemo1\src\AssistantDemo.AI\obj\Debug\net9.0\AssistantDemo.AI.MvcApplicationPartsAssemblyInfo.cs
+C:\Projects\AssistantDemo1\src\AssistantDemo.AI\obj\Debug\net9.0\AssistantDemo.AI.MvcApplicationPartsAssemblyInfo.cache

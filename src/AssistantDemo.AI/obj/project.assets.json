@@ -1120,11 +1120,11 @@
           }
         }
       },
-      "Microsoft.SemanticKernel/1.28.0": {
+      "Microsoft.SemanticKernel/1.26.0": {
         "type": "package",
         "dependencies": {
-          "Microsoft.SemanticKernel.Connectors.AzureOpenAI": "1.28.0",
-          "Microsoft.SemanticKernel.Core": "1.28.0"
+          "Microsoft.SemanticKernel.Connectors.AzureOpenAI": "1.26.0",
+          "Microsoft.SemanticKernel.Core": "1.26.0"
         },
         "compile": {
           "lib/net8.0/Microsoft.SemanticKernel.dll": {
@@ -1137,7 +1137,7 @@
           }
         }
       },
-      "Microsoft.SemanticKernel.Abstractions/1.28.0": {
+      "Microsoft.SemanticKernel.Abstractions/1.26.0": {
         "type": "package",
         "dependencies": {
           "Microsoft.Bcl.AsyncInterfaces": "8.0.0",
@@ -1160,12 +1160,12 @@
           }
         }
       },
-      "Microsoft.SemanticKernel.Connectors.AzureOpenAI/1.28.0": {
+      "Microsoft.SemanticKernel.Connectors.AzureOpenAI/1.26.0": {
         "type": "package",
         "dependencies": {
           "Azure.AI.OpenAI": "[2.1.0-beta.1]",
-          "Microsoft.SemanticKernel.Connectors.OpenAI": "1.28.0",
-          "Microsoft.SemanticKernel.Core": "1.28.0"
+          "Microsoft.SemanticKernel.Connectors.OpenAI": "1.26.0",
+          "Microsoft.SemanticKernel.Core": "1.26.0"
         },
         "compile": {
           "lib/net8.0/Microsoft.SemanticKernel.Connectors.AzureOpenAI.dll": {
@@ -1178,10 +1178,10 @@
           }
         }
       },
-      "Microsoft.SemanticKernel.Connectors.OpenAI/1.28.0": {
+      "Microsoft.SemanticKernel.Connectors.OpenAI/1.26.0": {
         "type": "package",
         "dependencies": {
-          "Microsoft.SemanticKernel.Core": "1.28.0",
+          "Microsoft.SemanticKernel.Core": "1.26.0",
           "OpenAI": "[2.1.0-beta.1]"
         },
         "compile": {
@@ -1195,11 +1195,11 @@
           }
         }
       },
-      "Microsoft.SemanticKernel.Core/1.28.0": {
+      "Microsoft.SemanticKernel.Core/1.26.0": {
         "type": "package",
         "dependencies": {
-          "Microsoft.Extensions.DependencyInjection": "8.0.1",
-          "Microsoft.SemanticKernel.Abstractions": "1.28.0",
+          "Microsoft.Extensions.DependencyInjection": "8.0.0",
+          "Microsoft.SemanticKernel.Abstractions": "1.26.0",
           "System.Numerics.Tensors": "8.0.0",
           "System.Text.Json": "8.0.5"
         },
@@ -4383,10 +4383,10 @@
         "microsoft.openapi.nuspec"
       ]
     },
-    "Microsoft.SemanticKernel/1.28.0": {
-      "sha512": "JIjFoVD70R+eYUmzrHTyzz0oCy2tl4NfqlBDqy8VWyCTKx9v5PE8fHiQu1XEv1pRSEwJM3UjQ1zeIJV71pfvDA==",
+    "Microsoft.SemanticKernel/1.26.0": {
+      "sha512": "6fneoif8N9F057Kg1OWko9rBJlyLL3aktOq8L47K6itllZhBCKmHAcc6qw5GOaNzVqdQp+3fUxP6JhMNHAgpsQ==",
       "type": "package",
-      "path": "microsoft.semantickernel/1.28.0",
+      "path": "microsoft.semantickernel/1.26.0",
       "files": [
         ".nupkg.metadata",
         ".signature.p7s",
@@ -4396,14 +4396,14 @@
         "lib/net8.0/Microsoft.SemanticKernel.xml",
         "lib/netstandard2.0/Microsoft.SemanticKernel.dll",
         "lib/netstandard2.0/Microsoft.SemanticKernel.xml",
-        "microsoft.semantickernel.1.28.0.nupkg.sha512",
+        "microsoft.semantickernel.1.26.0.nupkg.sha512",
         "microsoft.semantickernel.nuspec"
       ]
     },
-    "Microsoft.SemanticKernel.Abstractions/1.28.0": {
-      "sha512": "R90D6qDPvTUnD3aDCgvJ1PquBZ7PDdnm/clSPsk143XwTCe5VwKpf+i2tOx2PrTlzyp6p4IOg2bePAVfUFQjdw==",
+    "Microsoft.SemanticKernel.Abstractions/1.26.0": {
+      "sha512": "zvSl9tSByc8DZcFR+ii5O4dNg3AskEjtcd5kqp8lJAIhHslyNpR5kD0EkHPaxAsyJyCCD2TR0J1TOUwjBkxDAA==",
       "type": "package",
-      "path": "microsoft.semantickernel.abstractions/1.28.0",
+      "path": "microsoft.semantickernel.abstractions/1.26.0",
       "files": [
         ".nupkg.metadata",
         ".signature.p7s",
@@ -4413,14 +4413,14 @@
         "lib/net8.0/Microsoft.SemanticKernel.Abstractions.xml",
         "lib/netstandard2.0/Microsoft.SemanticKernel.Abstractions.dll",
         "lib/netstandard2.0/Microsoft.SemanticKernel.Abstractions.xml",
-        "microsoft.semantickernel.abstractions.1.28.0.nupkg.sha512",
+        "microsoft.semantickernel.abstractions.1.26.0.nupkg.sha512",
         "microsoft.semantickernel.abstractions.nuspec"
       ]
     },
-    "Microsoft.SemanticKernel.Connectors.AzureOpenAI/1.28.0": {
-      "sha512": "oNlsNMab7R+Lvi4buienT7FqRnsTUcPKrA7z4Z7OWKvU1oVw3vjUnyWBh3nMlzdNkuEx0dZK/kKTbAuq8bpqJQ==",
+    "Microsoft.SemanticKernel.Connectors.AzureOpenAI/1.26.0": {
+      "sha512": "HPqE3dmphPsQ1fhNtdPnCjDjtN3nj33pjznj7WStaxw/qXA4P6+ojUd31lcYt6SK7tB0Oo0cN/QfOsowkWYVjw==",
       "type": "package",
-      "path": "microsoft.semantickernel.connectors.azureopenai/1.28.0",
+      "path": "microsoft.semantickernel.connectors.azureopenai/1.26.0",
       "files": [
         ".nupkg.metadata",
         ".signature.p7s",
@@ -4430,14 +4430,14 @@
         "lib/net8.0/Microsoft.SemanticKernel.Connectors.AzureOpenAI.xml",
         "lib/netstandard2.0/Microsoft.SemanticKernel.Connectors.AzureOpenAI.dll",
         "lib/netstandard2.0/Microsoft.SemanticKernel.Connectors.AzureOpenAI.xml",
-        "microsoft.semantickernel.connectors.azureopenai.1.28.0.nupkg.sha512",
+        "microsoft.semantickernel.connectors.azureopenai.1.26.0.nupkg.sha512",
         "microsoft.semantickernel.connectors.azureopenai.nuspec"
       ]
     },
-    "Microsoft.SemanticKernel.Connectors.OpenAI/1.28.0": {
-      "sha512": "yFkb3/7Irk0GbdIEj0/2Av1DOOgDj9IiDFRy08MQTED8yRAb36ZGsXCAkSy/cDzLKfL6+yGF4Wewt/j7ZkJEFA==",
+    "Microsoft.SemanticKernel.Connectors.OpenAI/1.26.0": {
+      "sha512": "DMrRQ9S24kkqBdwjWsPYIkRAMf8cq+2vQK4afXnISIIzuGTrHUUX0/z49asinlw1bll0F/D0q8loi3chldnOgg==",
       "type": "package",
-      "path": "microsoft.semantickernel.connectors.openai/1.28.0",
+      "path": "microsoft.semantickernel.connectors.openai/1.26.0",
       "files": [
         ".nupkg.metadata",
         ".signature.p7s",
@@ -4447,14 +4447,14 @@
         "lib/net8.0/Microsoft.SemanticKernel.Connectors.OpenAI.xml",
         "lib/netstandard2.0/Microsoft.SemanticKernel.Connectors.OpenAI.dll",
         "lib/netstandard2.0/Microsoft.SemanticKernel.Connectors.OpenAI.xml",
-        "microsoft.semantickernel.connectors.openai.1.28.0.nupkg.sha512",
+        "microsoft.semantickernel.connectors.openai.1.26.0.nupkg.sha512",
         "microsoft.semantickernel.connectors.openai.nuspec"
       ]
     },
-    "Microsoft.SemanticKernel.Core/1.28.0": {
-      "sha512": "EwoccqlvW5a53ZC2u0fyrKcOyylus8EDFZjexUW6nJnlbX6AvmiEFNFEIOaRLDa6cftDX7oaypRS19wYdhya2g==",
+    "Microsoft.SemanticKernel.Core/1.26.0": {
+      "sha512": "TJZPqPe1Coea1wPOARd953Su8sJu4hXT64IGkoQTY8Yx2HDtqf3J0YbtWJlt4Z3yoKWMXm7upkLYM6NanSyZqw==",
       "type": "package",
-      "path": "microsoft.semantickernel.core/1.28.0",
+      "path": "microsoft.semantickernel.core/1.26.0",
       "files": [
         ".nupkg.metadata",
         ".signature.p7s",
@@ -4464,7 +4464,7 @@
         "lib/net8.0/Microsoft.SemanticKernel.Core.xml",
         "lib/netstandard2.0/Microsoft.SemanticKernel.Core.dll",
         "lib/netstandard2.0/Microsoft.SemanticKernel.Core.xml",
-        "microsoft.semantickernel.core.1.28.0.nupkg.sha512",
+        "microsoft.semantickernel.core.1.26.0.nupkg.sha512",
         "microsoft.semantickernel.core.nuspec"
       ]
     },
@@ -5802,11 +5802,9 @@
       "Microsoft.Extensions.DependencyInjection.Abstractions >= 9.0.0",
       "Microsoft.Extensions.Logging.Abstractions >= 9.0.0",
       "Microsoft.Extensions.Options.ConfigurationExtensions >= 9.0.0",
-      "Microsoft.SemanticKernel >= 1.28.0",
-      "Microsoft.SemanticKernel.Connectors.AzureOpenAI >= 1.28.0",
-      "Microsoft.SemanticKernel.Connectors.OpenAI >= 1.28.0",
-      "Microsoft.SemanticKernel.Plugins.Core >= 1.28.0",
-      "Microsoft.SemanticKernel.Plugins.Memory >= 1.28.0",
+      "Microsoft.SemanticKernel >= 1.26.0",
+      "Microsoft.SemanticKernel.Connectors.AzureOpenAI >= 1.26.0",
+      "Microsoft.SemanticKernel.Connectors.OpenAI >= 1.26.0",
       "Newtonsoft.Json >= 13.0.3",
       "Swashbuckle.AspNetCore >= 6.5.0"
     ]
@@ -5894,23 +5892,15 @@
           },
           "Microsoft.SemanticKernel": {
             "target": "Package",
-            "version": "[1.28.0, )"
+            "version": "[1.26.0, )"
           },
           "Microsoft.SemanticKernel.Connectors.AzureOpenAI": {
             "target": "Package",
-            "version": "[1.28.0, )"
+            "version": "[1.26.0, )"
           },
           "Microsoft.SemanticKernel.Connectors.OpenAI": {
             "target": "Package",
-            "version": "[1.28.0, )"
-          },
-          "Microsoft.SemanticKernel.Plugins.Core": {
-            "target": "Package",
-            "version": "[1.28.0, )"
-          },
-          "Microsoft.SemanticKernel.Plugins.Memory": {
-            "target": "Package",
-            "version": "[1.28.0, )"
+            "version": "[1.26.0, )"
           },
           "Newtonsoft.Json": {
             "target": "Package",
@@ -5943,25 +5933,5 @@
         "runtimeIdentifierGraphPath": "C:\\Program Files\\dotnet\\sdk\\9.0.301/PortableRuntimeIdentifierGraph.json"
       }
     }
-  },
-  "logs": [
-    {
-      "code": "NU1103",
-      "level": "Error",
-      "message": "Unable to find a stable package Microsoft.SemanticKernel.Plugins.Core with version (>= 1.28.0)\r\n  - Found 96 version(s) in nuget.org [ Nearest version: 1.29.0-alpha ]",
-      "libraryId": "Microsoft.SemanticKernel.Plugins.Core",
-      "targetGraphs": [
-        "net9.0"
-      ]
-    },
-    {
-      "code": "NU1103",
-      "level": "Error",
-      "message": "Unable to find a stable package Microsoft.SemanticKernel.Plugins.Memory with version (>= 1.28.0)\r\n  - Found 96 version(s) in nuget.org [ Nearest version: 1.29.0-alpha ]",
-      "libraryId": "Microsoft.SemanticKernel.Plugins.Memory",
-      "targetGraphs": [
-        "net9.0"
-      ]
-    }
-  ]
+  }
 }

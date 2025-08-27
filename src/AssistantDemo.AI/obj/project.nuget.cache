@@ -1,7 +1,7 @@
 {
   "version": 2,
-  "dgSpecHash": "lpFz8PYRkSY=",
-  "success": false,
+  "dgSpecHash": "lsuYXhN5lOo=",
+  "success": true,
   "projectFilePath": "C:\\Projects\\AssistantDemo1\\src\\AssistantDemo.AI\\AssistantDemo.AI.csproj",
   "expectedPackageFiles": [
     "C:\\Users\\tmq0697\\.nuget\\packages\\automapper\\12.0.1\\automapper.12.0.1.nupkg.sha512",
@@ -57,11 +57,11 @@
     "C:\\Users\\tmq0697\\.nuget\\packages\\microsoft.identitymodel.protocols.openidconnect\\8.0.1\\microsoft.identitymodel.protocols.openidconnect.8.0.1.nupkg.sha512",
     "C:\\Users\\tmq0697\\.nuget\\packages\\microsoft.identitymodel.tokens\\8.0.1\\microsoft.identitymodel.tokens.8.0.1.nupkg.sha512",
     "C:\\Users\\tmq0697\\.nuget\\packages\\microsoft.openapi\\1.2.3\\microsoft.openapi.1.2.3.nupkg.sha512",
-    "C:\\Users\\tmq0697\\.nuget\\packages\\microsoft.semantickernel\\1.28.0\\microsoft.semantickernel.1.28.0.nupkg.sha512",
-    "C:\\Users\\tmq0697\\.nuget\\packages\\microsoft.semantickernel.abstractions\\1.28.0\\microsoft.semantickernel.abstractions.1.28.0.nupkg.sha512",
-    "C:\\Users\\tmq0697\\.nuget\\packages\\microsoft.semantickernel.connectors.azureopenai\\1.28.0\\microsoft.semantickernel.connectors.azureopenai.1.28.0.nupkg.sha512",
-    "C:\\Users\\tmq0697\\.nuget\\packages\\microsoft.semantickernel.connectors.openai\\1.28.0\\microsoft.semantickernel.connectors.openai.1.28.0.nupkg.sha512",
-    "C:\\Users\\tmq0697\\.nuget\\packages\\microsoft.semantickernel.core\\1.28.0\\microsoft.semantickernel.core.1.28.0.nupkg.sha512",
+    "C:\\Users\\tmq0697\\.nuget\\packages\\microsoft.semantickernel\\1.26.0\\microsoft.semantickernel.1.26.0.nupkg.sha512",
+    "C:\\Users\\tmq0697\\.nuget\\packages\\microsoft.semantickernel.abstractions\\1.26.0\\microsoft.semantickernel.abstractions.1.26.0.nupkg.sha512",
+    "C:\\Users\\tmq0697\\.nuget\\packages\\microsoft.semantickernel.connectors.azureopenai\\1.26.0\\microsoft.semantickernel.connectors.azureopenai.1.26.0.nupkg.sha512",
+    "C:\\Users\\tmq0697\\.nuget\\packages\\microsoft.semantickernel.connectors.openai\\1.26.0\\microsoft.semantickernel.connectors.openai.1.26.0.nupkg.sha512",
+    "C:\\Users\\tmq0697\\.nuget\\packages\\microsoft.semantickernel.core\\1.26.0\\microsoft.semantickernel.core.1.26.0.nupkg.sha512",
     "C:\\Users\\tmq0697\\.nuget\\packages\\microsoft.sqlserver.server\\1.0.0\\microsoft.sqlserver.server.1.0.0.nupkg.sha512",
     "C:\\Users\\tmq0697\\.nuget\\packages\\microsoft.win32.systemevents\\6.0.0\\microsoft.win32.systemevents.6.0.0.nupkg.sha512",
     "C:\\Users\\tmq0697\\.nuget\\packages\\mono.texttemplating\\3.0.0\\mono.texttemplating.3.0.0.nupkg.sha512",
@@ -107,28 +107,5 @@
     "C:\\Users\\tmq0697\\.nuget\\packages\\system.threading.tasks.extensions\\4.5.4\\system.threading.tasks.extensions.4.5.4.nupkg.sha512",
     "C:\\Users\\tmq0697\\.nuget\\packages\\system.windows.extensions\\6.0.0\\system.windows.extensions.6.0.0.nupkg.sha512"
   ],
-  "logs": [
-    {
-      "code": "NU1103",
-      "level": "Error",
-      "message": "Unable to find a stable package Microsoft.SemanticKernel.Plugins.Core with version (>= 1.28.0)\r\n  - Found 96 version(s) in nuget.org [ Nearest version: 1.29.0-alpha ]",
-      "projectPath": "C:\\Projects\\AssistantDemo1\\src\\AssistantDemo.AI\\AssistantDemo.AI.csproj",
-      "filePath": "C:\\Projects\\AssistantDemo1\\src\\AssistantDemo.AI\\AssistantDemo.AI.csproj",
-      "libraryId": "Microsoft.SemanticKernel.Plugins.Core",
-      "targetGraphs": [
-        "net9.0"
-      ]
-    },
-    {
-      "code": "NU1103",
-      "level": "Error",
-      "message": "Unable to find a stable package Microsoft.SemanticKernel.Plugins.Memory with version (>= 1.28.0)\r\n  - Found 96 version(s) in nuget.org [ Nearest version: 1.29.0-alpha ]",
-      "projectPath": "C:\\Projects\\AssistantDemo1\\src\\AssistantDemo.AI\\AssistantDemo.AI.csproj",
-      "filePath": "C:\\Projects\\AssistantDemo1\\src\\AssistantDemo.AI\\AssistantDemo.AI.csproj",
-      "libraryId": "Microsoft.SemanticKernel.Plugins.Memory",
-      "targetGraphs": [
-        "net9.0"
-      ]
-    }
-  ]
+  "logs": []
 }

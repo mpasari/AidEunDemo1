@@ -13,7 +13,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("AssistantDemo.Gateway")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+bfaeeca8b9544dffaaec2ba1dcb57ddccd93144f")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+d83bf348969dbb452c5e911c9e592a64af75adb7")]
 [assembly: System.Reflection.AssemblyProductAttribute("AssistantDemo.Gateway")]
 [assembly: System.Reflection.AssemblyTitleAttribute("AssistantDemo.Gateway")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]

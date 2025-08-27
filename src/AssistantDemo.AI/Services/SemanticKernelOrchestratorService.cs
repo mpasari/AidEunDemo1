@@ -69,7 +69,7 @@ public class SemanticKernelOrchestratorService : ISemanticKernelOrchestrator
             var conversationContext = context ?? await BuildConversationContextAsync(tenantCode, userId);
             
             // Get or create Semantic Kernel instance
-            var kernel = await GetOrCreateKernelAsync(tenantCode);
+            var kernel = await GetOrCreateKernelAsync(tenantCode, null, "reasoning");
             
             // Classify intent using Semantic Kernel
             var intent = await ClassifyIntentWithSemanticKernelAsync(userInput, tenantCode, userId, conversationContext);
@@ -167,42 +167,131 @@ public class SemanticKernelOrchestratorService : ISemanticKernelOrchestrator
         }
     }
 
-    public async Task<Kernel> GetOrCreateKernelAsync(string tenantCode, string? modelName = null)
+    public async Task<Kernel> GetOrCreateKernelAsync(string tenantCode, string? modelName = null, string? purpose = null)
     {
-        if (_kernels.TryGetValue(tenantCode, out var existingKernel))
+        var cacheKey = $"{tenantCode}:{modelName}:{purpose}";
+        
+        if (_kernels.TryGetValue(cacheKey, out var existingKernel))
         {
             return existingKernel;
         }
 
-        var options = _semanticKernelOptions.Value;
-        var provider = options.DefaultProvider;
-        var model = modelName ?? options.DefaultModel;
-
-        Kernel kernel;
+        // Get the best model for the purpose if specified
+        string selectedModel = modelName ?? _semanticKernelOptions.Value.DefaultModel;
+        string selectedProvider = _semanticKernelOptions.Value.DefaultProvider;
         
-        switch (provider.ToLower())
+        if (!string.IsNullOrEmpty(purpose))
         {
-            case "openai":
-                kernel = Kernel.CreateBuilder()
-                    .AddOpenAIChatCompletion(model, options.Providers["OpenAI"].ApiKey)
-                    .Build();
-                break;
-                
-            case "azureopenai":
-                var azureOptions = options.Providers["AzureOpenAI"];
-                kernel = Kernel.CreateBuilder()
-                    .AddAzureOpenAIChatCompletion(model, azureOptions.Endpoint, azureOptions.ApiKey)
-                    .Build();
-                break;
-                
-            default:
-                throw new NotSupportedException($"Provider {provider} is not supported");
+            // Use AI model registry to get the best model for the purpose
+            var bestModel = await GetBestModelForPurposeAsync(purpose);
+            if (bestModel != null)
+            {
+                selectedModel = bestModel.Name;
+                selectedProvider = GetProviderForModel(selectedModel);
+            }
         }
 
-        _kernels[tenantCode] = kernel;
-        _logger.LogInformation("Created new Semantic Kernel for tenant: {TenantCode} with provider: {Provider}", tenantCode, provider);
+        Kernel kernel = await CreateKernelForProviderAsync(selectedProvider, selectedModel, tenantCode);
+        
+        if (kernel != null)
+        {
+            _kernels[cacheKey] = kernel;
+            _logger.LogInformation("Created new Semantic Kernel for tenant: {TenantCode} with provider: {Provider} and model: {Model}", 
+                tenantCode, selectedProvider, selectedModel);
+        }
         
         return kernel;
+    }
+
+    private async Task<AIModelInfo?> GetBestModelForPurposeAsync(string purpose)
+    {
+        // This would integrate with the AI model registry service
+        // For now, return a default model based on purpose
+        return purpose switch
+        {
+            ModelPurposes.Reasoning => new AIModelInfo { Name = "gpt-4o", DisplayName = "GPT-4 Omni" },
+            ModelPurposes.Planning => new AIModelInfo { Name = "gpt-4o", DisplayName = "GPT-4 Omni" },
+            ModelPurposes.Embedding => new AIModelInfo { Name = "text-embedding-3-large", DisplayName = "Text Embedding 3 Large" },
+            ModelPurposes.ImageGeneration => new AIModelInfo { Name = "dall-e-3", DisplayName = "DALL-E 3" },
+            ModelPurposes.Summarization => new AIModelInfo { Name = "gpt-4o-mini", DisplayName = "GPT-4 Omni Mini" },
+            ModelPurposes.Conversation => new AIModelInfo { Name = "gpt-4o-mini", DisplayName = "GPT-4 Omni Mini" },
+            _ => new AIModelInfo { Name = "gpt-4o", DisplayName = "GPT-4 Omni" }
+        };
+    }
+
+    private string GetProviderForModel(string modelName)
+    {
+        return modelName switch
+        {
+            var m when m.StartsWith("gpt-") || m.StartsWith("text-embedding-") || m.StartsWith("dall-") => "OpenAI",
+            var m when m.StartsWith("gemini-") => "Google",
+            var m when m.StartsWith("claude-") => "Anthropic",
+            var m when m.StartsWith("llama-") => "Meta",
+            _ => "OpenAI"
+        };
+    }
+
+    private async Task<Kernel> CreateKernelForProviderAsync(string provider, string model, string tenantCode)
+    {
+        try
+        {
+            var options = _semanticKernelOptions.Value;
+            
+            switch (provider.ToLower())
+            {
+                case "openai":
+                    if (options.Providers.TryGetValue("OpenAI", out var openAIOptions))
+                    {
+                        return Kernel.CreateBuilder()
+                            .AddOpenAIChatCompletion(model, openAIOptions.ApiKey)
+                            .Build();
+                    }
+                    break;
+                    
+                case "azureopenai":
+                    if (options.Providers.TryGetValue("AzureOpenAI", out var azureOptions))
+                    {
+                        return Kernel.CreateBuilder()
+                            .AddAzureOpenAIChatCompletion(model, azureOptions.Endpoint, azureOptions.ApiKey)
+                            .Build();
+                    }
+                    break;
+                    
+                case "google":
+                    // Add Google Gemini support when available
+                    _logger.LogWarning("Google Gemini support not yet implemented for model: {Model}", model);
+                    break;
+                    
+                case "anthropic":
+                    // Add Anthropic Claude support when available
+                    _logger.LogWarning("Anthropic Claude support not yet implemented for model: {Model}", model);
+                    break;
+                    
+                case "meta":
+                    // Add Meta Llama support when available
+                    _logger.LogWarning("Meta Llama support not yet implemented for model: {Model}", model);
+                    break;
+                    
+                default:
+                    _logger.LogWarning("Provider {Provider} not supported, falling back to OpenAI", provider);
+                    break;
+            }
+            
+            // Fallback to OpenAI
+            if (options.Providers.TryGetValue("OpenAI", out var fallbackOptions))
+            {
+                return Kernel.CreateBuilder()
+                    .AddOpenAIChatCompletion("gpt-4o-mini", fallbackOptions.ApiKey)
+                    .Build();
+            }
+            
+            throw new NotSupportedException($"No supported providers available for tenant: {tenantCode}");
+        }
+        catch (Exception ex)
+        {
+            _logger.LogError(ex, "Error creating kernel for provider: {Provider} and model: {Model}", provider, model);
+            throw;
+        }
     }
 
     public async Task<bool> RegisterToolAsync(string tenantCode, string toolName, object toolInstance)
